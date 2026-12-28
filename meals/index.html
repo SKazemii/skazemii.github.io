@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf9f3"><meta name="referrer" content="no-referrer">
+<title>Sofreh · Persian meal planner</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#faf8f2;--card:#fffefa;--ink:#1e3d34;--muted:#606e65;--line:#dfdfd3;--green:#155742;--light:#e4eee3;--rust:#a64630;--serif:Georgia,'Times New Roman',serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+[hidden]{display:none!important}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;background:none;font-weight:600;padding:0;transition:background-color .15s,color .15s,border-color .15s}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c68d4b;outline-offset:3px}button,select,a,input{touch-action:manipulation}svg{flex-shrink:0;vertical-align:middle}h1,h2,h3,p{margin:0}p{color:var(--muted)}a{color:var(--green)}
+.wrap{width:min(1250px,92%);margin:auto}
+header{background:#fffef9;border-bottom:1px solid var(--line)}
+.bar,.row,.checks,.result,footer,#dock{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{height:80px}.logo{display:flex;align-items:center;gap:9px;color:var(--ink);font:700 34px/1 var(--serif);letter-spacing:-1.7px;text-decoration:none}
+nav{display:flex;gap:30px;height:100%}nav button{font-size:14px;color:var(--muted);position:relative;gap:9px}nav button.active{color:var(--green)}nav button.active:after{content:"";position:absolute;height:3px;bottom:0;left:0;right:0;background:var(--green);border-radius:8px 8px 0 0}
+#badge{font-size:12px;background:var(--light);color:var(--green);padding:2px 7px;border-radius:15px}
+.primary,.secondary{height:44px;padding:0 20px;border-radius:12px;font-size:14px}.primary{color:white;background:var(--green)}.primary:not(:disabled):hover{background:#0b4432}.secondary{background:transparent;border:1px solid #a9beb1;color:var(--green)}.secondary:not(:disabled):hover{background:#e8f0e7}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:38px;align-items:start;padding:38px 0 52px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12}h1{font-size:clamp(36px,3.55vw,54px);letter-spacing:-1.9px}h2{font-size:30px;letter-spacing:-1px}h3{font-size:21px;letter-spacing:-.5px}
+.intro p{margin-top:8px;font-size:16px}
+.search{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:13px;padding:0 16px;height:49px;border:1px solid #dadbd0;margin:23px 0 15px;color:var(--muted)}.search:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #15574217}.search input{border:0;background:none;outline:none;width:100%;padding:0;font-size:15px;color:var(--ink)}.search input::-webkit-search-cancel-button{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:7px}.filters button{font-weight:500;font-size:13px;color:#344e43;border:1px solid var(--line);border-radius:22px;padding:7px 14px;background:var(--card);white-space:nowrap}.filters button.on,.filters button.on:hover{background:var(--green);color:white;border-color:var(--green)}.filters button:hover{background:var(--light)}
+.result{margin:24px 0 12px;font-size:13px;color:var(--muted)}#found{font-weight:600}select{font-size:13px;background:transparent;border:none;padding:3px 0;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{position:relative;display:flex;align-items:center;gap:10px;min-height:137px;padding:15px 13px 15px 9px;background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:#9aaea0;box-shadow:0 4px 14px #182a1910}.card.picked{border-color:#63947d;background:#f4f9f1}
+.card img{width:clamp(88px,7.9vw,112px);height:auto;display:block;flex-shrink:0}.text{flex:1;min-width:0}.openDish{display:block;text-align:left;line-height:1.16;font-size:20px;font-weight:600;font-family:var(--serif);letter-spacing:-.45px;overflow-wrap:anywhere}.openDish:after{content:'';position:absolute;inset:0;border-radius:18px}.openDish:hover{color:var(--green)}
+.fa{font:15px/1.65 Tahoma,Arial,sans-serif;color:#637269;text-align:left;display:block;margin:4px 0 9px}.nutrition{color:#53635b;font-size:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.5}.nutrition i{display:inline-block;background:#9ca89c;width:3px;height:3px;border-radius:50%}.nutrition span{white-space:nowrap}
+.add{width:34px;height:34px;flex:none;background:var(--light);color:var(--green);border-radius:50%;position:relative;z-index:1}.add:hover,.picked .add{color:#fff;background:var(--green)}
+aside{position:sticky;top:16px}.plan{border:1px solid #d2dccf;background:#f0f3e9;border-radius:21px;overflow:hidden}.trim{height:13px;background:#155742;position:relative}.trim svg{display:block;width:100%;height:100%}
+.inside{padding:24px}.link{font-weight:500;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:#53695b;min-height:32px}.link:hover{color:var(--rust)}
+#planLead{margin-top:5px;color:#586e61;font-size:13px}
+#chosen{max-height:clamp(145px,34vh,410px);overflow-y:auto;margin:15px -4px 0;padding:0 4px;scrollbar-width:thin}
+.choice{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:14px 0;border-top:1px solid #d6dfd1}.choice>div:first-child{min-width:0}.choice .label{font-size:14px;text-align:left;line-height:1.25}.choice p{font-size:12px;margin-top:3px}.remove{color:#62796b;width:24px;height:34px;flex:none}
+.step{background:var(--card);border:1px solid #cfdbcc;border-radius:11px;display:flex;align-items:center;flex:none}.step button{width:29px;height:33px;color:var(--green);font-size:18px}.step input{background:none;text-align:center;width:35px;font-weight:600;font-size:14px;border:0;padding:0;appearance:textfield;-moz-appearance:textfield}.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none}.step button:hover{color:var(--rust)}.step input:focus{outline-offset:0}
+#totals{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ccd9cb;padding:21px 0;gap:4px}.stat b{display:block;font:600 24px/1.2 var(--serif);letter-spacing:-.7px}.stat small{font-size:12px;color:#57685f}.stat+.stat{padding-left:12px;border-left:1px solid #cedacc}
+.wide{width:100%;height:46px}button.wide+button.wide{margin-top:10px}.hint,.footnote{font-size:12px;line-height:1.55;text-align:center;margin:15px 0 0}.footnote{padding:0 10px}.hint:empty{display:none}
+.empty{padding:25px 12px;text-align:center;color:var(--muted);grid-column:1/-1}.empty p{margin:8px auto 15px;max-width:300px}
+footer.wrap{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:14px}
+.checks{margin-top:20px;padding:12px 0;font-size:14px}label{cursor:pointer}input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);vertical-align:middle;margin:0 10px 0 0;flex:none}
+.group{border:1px solid var(--line);margin-bottom:16px;border-radius:17px;overflow:hidden;background:var(--card)}.group h3{padding:14px 20px 10px;display:flex;justify-content:space-between;align-items:center}.group small{font:13px Arial;color:var(--muted)}
+.grocery{display:flex;align-items:center;gap:7px;min-height:54px;padding:10px 18px;border-top:1px solid #edece4}.grocery b{font-weight:500}.grocery .fa{display:inline;margin:0 0 0 10px;font-size:14px}.grocery strong{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}.grocery.done{color:#768078;background:#f8f8f2}.grocery.done b{text-decoration:line-through}.grocery small{display:block;font-weight:400;color:var(--muted)}
+dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);padding:0;width:min(550px,94vw);max-height:90dvh;border-radius:22px;box-shadow:0 20px 65px #17291c38}dialog::backdrop{background:#142d26a1}body:has(dialog[open]){overflow:hidden}
+#dialogBox{padding:25px}.close{width:35px;height:35px;border-radius:50%;background:var(--light);flex:none}dialog h2{font-size:27px}dialog p{font-size:14px;margin:12px 0}
+dialog textarea{display:block;width:100%;resize:vertical;font:14px/1.5 inherit;font-family:inherit;background:#faf9f4;border:1px solid var(--line);padding:12px;height:210px;color:var(--ink);border-radius:12px;line-height:1.5;margin:14px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.actions button{flex:1 1 42%;padding:0 10px;white-space:nowrap}.opt{padding:8px 0;display:block;font-size:14px}dialog .facts{border-radius:14px;padding:15px;background:#eef3e9;margin:14px 0;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 18px}th,td{padding:7px 3px;text-align:right;border-bottom:1px solid #e7e8df;font-variant-numeric:tabular-nums}th{font-size:12px;color:var(--muted)}th:first-child,td:first-child{text-align:left}td .fa{font-size:13px;line-height:1.3;margin:0}dialog .wide{margin-top:10px}
+#notice{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);border-radius:14px;background:#183e32;color:white;font-size:14px;padding:12px 20px;box-shadow:0 4px 20px #0002;z-index:8;text-align:center;max-width:90%;width:max-content}#notice:empty,#dock{display:none}
+@media(max-width:1150px){.grid{grid-template-columns:minmax(0,1fr) 315px;gap:22px}.inside{padding:18px}.card{gap:5px;padding:12px 10px 12px 5px}.card img{width:79px}.openDish{font-size:18px}.nutrition{gap:4px;font-size:11px}.filters button{padding:7px 11px}.cards{gap:10px}.stat b{font-size:22px}}
+@media(max-width:1010px) and (min-width:801px){.cards{grid-template-columns:1fr}.card{min-height:112px;gap:16px;padding:8px 18px 8px 10px}.card img{width:95px}.nutrition{font-size:13px}.openDish{font-size:20px}}
+@media(max-width:800px){.grid{display:block;padding:24px 0 0}.wrap{width:92%}.bar{height:auto;display:grid;grid-template-columns:1fr auto;padding-top:12px;gap:7px}.logo{font-size:29px}.logo svg{width:29px;height:36px}#share{height:38px;font-size:13px;padding:0 13px}nav{grid-row:2;grid-column:1/-1;justify-content:center;gap:26px;height:44px}nav button{font-size:14px}.intro p{font-size:14px}h1{font-size:35px;letter-spacing:-1.2px}.search{margin:17px 0 14px}.search input{font-size:16px}.result{margin-top:16px}.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filters button{font-size:13px;padding:8px 14px}.card{min-height:119px}.card img{width:84px}aside{position:static;margin-top:24px}#chosen{max-height:none}.footnote{margin-bottom:20px}#dock{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fffefaf7;padding:11px 4% calc(11px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #1d362710;border-top:1px solid var(--line)}#mini{display:block;font-size:14px;text-align:left}#mini span{display:block;font-size:12px;color:var(--muted);font-weight:400}#mobileShop{font-size:14px;padding:0 15px}footer.wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))}#notice{bottom:100px}#dialogBox{padding:19px}dialog h2{font-size:24px}.step input{font-size:16px;width:40px}.step button{width:33px;height:37px}}
+@media(max-width:640px){.cards{grid-template-columns:1fr;gap:10px}.card{padding:7px 13px 7px 6px;gap:10px;min-height:109px}.card img{width:90px}.add{width:38px;height:38px}.openDish{font-size:19px}.nutrition{font-size:12px;gap:6px}.fa{margin:3px 0 6px}.grocery .fa{display:block;margin:0}.grocery{padding:8px 12px}.grocery strong{font-size:13px}.row{gap:7px}.step button{width:30px}.intro p{font-size:14px}}
+@media(max-width:375px){.card img{width:74px}.card{gap:6px}.add{width:32px;height:32px}.grocery small{white-space:normal}.nutrition{font-size:11px}.inside{padding:15px}nav{gap:15px}}
+@media print{header,footer.wrap,#dock,.checks,.filters,.search,aside,#notice,dialog,.result,.add{display:none!important}.grid{display:block;width:100%;padding:0}.group,.card{break-inside:avoid}.grocery{min-height:unset;padding:5px 12px}.group h3{padding:7px 12px}.group{margin-bottom:8px}}</style></head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#" id="home"><svg width="37" height="43" viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M15 13L12 5l6 3 3-7 3 7 7-3-4 9" fill="#a53d30"/><path d="M21 13Q9 1 2 12q9 4 19 1" fill="#476c4c"/><path d="M20 12C0 8-4 40 20 42C44 40 40 8 20 12" fill="#b94836"/><path d="M20 17C4 13 3 36 20 38C37 36 36 13 20 17" fill="#fff1d8"/><g fill="#ae392e"><circle cx="15" cy="21" r="3"/><circle cx="25" cy="21" r="3"/><circle cx="20" cy="26.5" r="3.5"/><circle cx="12" cy="28" r="3"/><circle cx="28" cy="28" r="3"/><circle cx="17" cy="33" r="2.5"/><circle cx="23" cy="33" r="2.5"/></g></svg>Sofreh</a>
+<nav><button id="planner" class="active" data-icon="book">Meal planner</button><button id="shopping" data-icon="bag">Grocery list <span id="badge">0</span></button></nav>
+<button class="primary" id="share" data-icon="share">Share plan</button>
+</div></header>
+<main class="wrap grid">
+<div id="browse">
+<div class="intro"><h1>Choose your dishes</h1><p>Build your Persian menu, one dish at a time.</p></div>
+<div class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Search in English or فارسی" aria-label="Search recipes or ingredients" dir="auto" autocomplete="off"><button id="resetSearch" hidden aria-label="Clear search" data-icon="close"></button></div>
+<div class="filters" id="filters" aria-label="Dish categories"></div>
+<div class="result"><span id="found"></span><select id="sort" aria-label="Sort dishes"><option value="normal">Default order</option><option value="name">Name A–Z</option><option value="protein">Most protein</option><option value="calories">Lowest calories</option></select></div>
+<section class="cards" id="cards" aria-label="Dishes"></section>
+</div>
+<div id="grocery" hidden>
+<div class="intro"><h1>Grocery list</h1><p id="gSub"></p></div>
+<div class="checks"><label><input type="checkbox" id="hideDone"> Hide checked items</label><button class="link" id="uncheck">Uncheck all</button></div>
+<div id="groups"></div></div>
+<aside><section class="plan" id="plan">
+<div class="trim"></div>
+<div class="inside"><div class="row"><h2>Your plan</h2><button id="clear" class="link">Clear all</button></div>
+<div id="planLead"></div>
+<div id="chosen"></div>
+<div id="totals" aria-live="polite"></div>
+<button id="switch" class="primary wide"></button>
+<button class="secondary wide" data-icon="mail" id="email">Email summary</button>
+<p class="hint" id="context"></p></div></section>
+<p class="footnote">Calories and protein are estimates. Select a dish to see its raw ingredients and cooked portion.</p></aside>
+</main>
+<footer class="wrap"><span>Sofreh &nbsp; / &nbsp; سفره</span><button class="link" id="about">How quantities are calculated</button></footer>
+<div id="dock"><button id="mini"></button><button class="primary" id="mobileShop"></button></div>
+<dialog id="modal" aria-labelledby="dialogTitle"><div id="dialogBox"></div></dialog>
+<div role="status" id="notice"></div>
+<noscript>Enable JavaScript to use the meal planner.</noscript>
+<script>
+'use strict';
+const [foods,ingredients]=[[{"en":"Ghormeh sabzi","fa":"قورمه‌سبزی","cat":"Stew","port":"250 g stew + 160 g rice","cook":410,"ing":[[24,100.0],[21,100.0],[47,20.0],[69,2.0],[3,40.0],[34,60.0],[77,10.0],[71,0.5],[75,1.0],[76,0.2]]},{"en":"Gheymeh","fa":"قیمه","cat":"Stew","port":"250 g stew with fries + 160 g rice","cook":410,"ing":[[24,90.0],[49,20.0],[56,15.0],[69,2.0],[4,65.0],[3,40.0],[34,60.0],[77,12.0],[71,0.5],[75,1.0],[76,0.2]]},{"en":"Fesenjan","fa":"فسنجان","cat":"Stew","port":"220 g walnut chicken stew + 160 g rice","cook":380,"ing":[[23,135.0],[54,45.0],[57,25.0],[3,40.0],[34,60.0],[77,4.0],[75,0.8],[76,0.2]]},{"en":"Khoresh bademjan","fa":"خورش بادمجان","cat":"Stew","port":"250 g eggplant stew + 160 g rice","cook":410,"ing":[[24,95.0],[6,170.0],[2,75.0],[13,15.0],[3,35.0],[34,60.0],[77,14.0],[71,0.5],[75,1.0],[76,0.2]]},{"en":"Khoresh karafs","fa":"خورش کرفس","cat":"Stew","port":"250 g celery stew + 160 g rice","cook":410,"ing":[[24,100.0],[7,120.0],[15,30.0],[14,10.0],[12,15.0],[3,35.0],[34,60.0],[77,9.0],[71,0.5],[75,1.0],[76,0.2]]},{"en":"Chicken and plums","fa":"خورش آلو و مرغ","cat":"Stew","port":"220 g plum chicken + 160 g rice","cook":380,"ing":[[23,145.0],[52,30.0],[3,40.0],[70,0.05],[34,60.0],[77,8.0],[75,1.0],[76,0.2]]},{"en":"Abgoosht","fa":"آبگوشت","cat":"Stew","port":"400 g soup and solids + 60 g bread","cook":460,"ing":[[26,105.0],[48,20.0],[46,20.0],[4,100.0],[3,45.0],[0,60.0],[56,12.0],[69,2.0],[71,0.5],[75,1.0],[76,0.2]]},{"en":"Tas kabab","fa":"تاس‌کباب","cat":"Stew","port":"350 g beef and vegetables","cook":350,"ing":[[24,120.0],[4,130.0],[8,70.0],[3,50.0],[2,100.0],[71,0.5],[77,7.0],[75,1.0],[76,0.2]]},{"en":"Zereshk polo ba morgh","fa":"زرشک‌پلو با مرغ","cat":"Rice","port":"180 g barberry rice + 130 g chicken","cook":310,"ing":[[34,65.0],[23,170.0],[50,12.0],[70,0.05],[3,35.0],[32,10.0],[77,5.0],[75,1.0],[76,0.2]]},{"en":"Tahchin morgh","fa":"ته‌چین مرغ","cat":"Rice","port":"280 g slice with chicken","cook":280,"ing":[[34,70.0],[23,100.0],[30,45.0],[28,25.0],[70,0.05],[50,10.0],[77,10.0],[75,1.0],[76,0.2]]},{"en":"Loobia polo","fa":"لوبیاپلو","cat":"Rice","port":"320 g mixed rice with beef","cook":320,"ing":[[34,65.0],[41,90.0],[25,80.0],[56,15.0],[3,40.0],[72,0.5],[77,9.0],[71,0.5],[75,1.0],[76,0.2]]},{"en":"Adas polo","fa":"عدس‌پلو","cat":"Rice","port":"300 g lentil rice with dates and raisins","cook":300,"ing":[[34,60.0],[45,25.0],[51,15.0],[53,15.0],[3,35.0],[72,0.5],[77,8.0],[75,0.8]]},{"en":"Baghali polo ba mahicheh","fa":"باقالی‌پلو با ماهیچه","cat":"Rice","port":"220 g dill and bean rice + 150 g lamb","cook":370,"ing":[[34,60.0],[43,55.0],[17,15.0],[26,200.0],[70,0.05],[3,50.0],[77,7.0],[75,1.0],[76,0.2]]},{"en":"Sabzi polo ba mahi","fa":"سبزی‌پلو با ماهی","cat":"Rice","port":"180 g herb rice + 150 g fish","cook":330,"ing":[[34,60.0],[27,185.0],[17,10.0],[15,10.0],[16,10.0],[5,5.0],[12,15.0],[77,10.0],[75,1.0],[76,0.2]]},{"en":"Dami gojeh","fa":"دمی گوجه","cat":"Rice","port":"300 g tomato rice with potatoes","cook":300,"ing":[[34,65.0],[2,150.0],[4,70.0],[3,10.0],[56,40.0],[77,8.0],[71,0.5],[75,1.0],[76,0.2]]},{"en":"Kalam polo Shirazi","fa":"کلم‌پلو شیرازی","cat":"Rice","port":"320 g cabbage rice with meatballs","cook":320,"ing":[[34,65.0],[10,100.0],[25,80.0],[18,8.0],[17,8.0],[19,4.0],[3,35.0],[77,9.0],[71,0.5],[75,1.0],[76,0.2]]},{"en":"Albaloo polo","fa":"آلبالوپلو","cat":"Rice","port":"320 g sour cherry rice with meatballs","cook":320,"ing":[[34,65.0],[78,75.0],[25,80.0],[3,30.0],[64,12.0],[70,0.05],[77,8.0],[75,0.8]]},{"en":"Joojeh kabab","fa":"جوجه‌کباب","cat":"Kebab","port":"150 g chicken + 160 g rice and tomato","cook":390,"ing":[[23,200.0],[70,0.05],[12,15.0],[3,35.0],[32,8.0],[2,100.0],[34,60.0],[77,4.0],[75,1.0],[76,0.2]]},{"en":"Kabab koobideh","fa":"کباب کوبیده","cat":"Kebab","port":"150 g kebab + 60 g bread and tomato","cook":290,"ing":[[25,185.0],[3,45.0],[2,100.0],[73,1.0],[0,60.0],[75,1.2],[76,0.3]]},{"en":"Kabab tabei","fa":"کباب تابه‌ای","cat":"Kebab","port":"140 g pan kebab + 160 g rice and tomato","cook":380,"ing":[[25,170.0],[3,50.0],[2,110.0],[73,1.0],[34,60.0],[77,5.0],[75,1.0],[76,0.2]]},{"en":"Kuku sabzi","fa":"کوکو سبزی","cat":"Light meal","port":"150 g herb frittata","cook":150,"ing":[[28,75.0],[15,25.0],[16,20.0],[17,15.0],[20,20.0],[54,7.0],[50,5.0],[77,7.0],[71,0.4],[75,0.7],[76,0.2]]},{"en":"Kuku sibzamini","fa":"کوکو سیب‌زمینی","cat":"Light meal","port":"160 g potato patties + 60 g bread","cook":220,"ing":[[4,145.0],[28,40.0],[3,25.0],[71,0.5],[0,60.0],[77,11.0],[75,0.8],[76,0.2]]},{"en":"Mirza ghasemi","fa":"میرزا قاسمی","cat":"Light meal","port":"220 g eggplant and eggs + 60 g bread","cook":280,"ing":[[6,180.0],[5,7.0],[2,100.0],[28,50.0],[0,60.0],[77,8.0],[71,0.4],[75,0.8],[76,0.2]]},{"en":"Kashke bademjan","fa":"کشک بادمجان","cat":"Light meal","port":"200 g eggplant dip with walnuts","cook":200,"ing":[[6,230.0],[31,35.0],[3,45.0],[5,6.0],[68,1.0],[54,10.0],[77,12.0],[75,0.5],[76,0.2]]},{"en":"Kotlet","fa":"کتلت","cat":"Light meal","port":"150 g meat patties + 60 g bread","cook":210,"ing":[[25,85.0],[4,70.0],[28,25.0],[3,25.0],[71,0.5],[0,60.0],[77,10.0],[75,0.8],[76,0.2]]},{"en":"Salad olivieh","fa":"سالاد الویه","cat":"Light meal","port":"220 g chicken and potato salad","cook":220,"ing":[[23,70.0],[4,75.0],[28,30.0],[59,25.0],[42,15.0],[60,25.0],[75,0.4],[76,0.2]]},{"en":"Piroshki","fa":"پیراشکی","cat":"Light meal","port":"1 meat pastry, about 120 g","cook":120,"ing":[[79,65.0],[25,45.0],[3,20.0],[80,25.0],[56,8.0],[77,5.0],[75,0.5],[76,0.1]]},{"en":"Persian macaroni","fa":"ماکارونی ایرانی","cat":"Pasta","port":"330 g pasta with beef and potato crust","cook":330,"ing":[[38,80.0],[25,80.0],[3,35.0],[56,20.0],[4,45.0],[77,10.0],[71,0.5],[75,1.0],[76,0.2]]},{"en":"Pasta","fa":"پاستا","cat":"Pasta","port":"350 g creamy chicken and mushroom pasta","cook":350,"ing":[[81,85.0],[23,110.0],[80,80.0],[82,40.0],[5,5.0],[32,8.0],[75,1.0],[76,0.2]]},{"en":"Ash reshteh","fa":"آش رشته","cat":"Soup","port":"350 g noodle soup with kashk","cook":350,"ing":[[37,25.0],[48,12.0],[45,12.0],[47,12.0],[22,75.0],[31,25.0],[68,1.0],[3,30.0],[5,4.0],[77,6.0],[71,0.5],[75,0.6],[76,0.2]]},{"en":"Soup jo","fa":"سوپ جو","cat":"Soup","port":"350 g chicken and barley soup","cook":350,"ing":[[36,25.0],[23,45.0],[8,40.0],[15,8.0],[56,10.0],[12,10.0],[3,25.0],[77,3.0],[75,0.8],[76,0.2]]},{"en":"Abdoogh khiar","fa":"آب‌دوغ‌خیار","cat":"Soup","port":"300 g cold yogurt soup + 40 g bread","cook":340,"ing":[[30,150.0],[1,75.0],[54,10.0],[51,10.0],[68,1.0],[0,40.0],[75,0.5]]},{"en":"Salad Shirazi","fa":"سالاد شیرازی","cat":"Side","port":"200 g salad without oil","cook":200,"ing":[[1,90.0],[2,80.0],[3,20.0],[58,10.0],[68,0.5],[75,0.5]]},{"en":"Mast o khiar","fa":"ماست و خیار","cat":"Side","port":"150 g cucumber yogurt","cook":150,"ing":[[30,100.0],[1,50.0],[68,0.5],[75,0.3]]},{"en":"Sabzi khordan","fa":"سبزی خوردن","cat":"Side","port":"50 g fresh herbs and radishes","cook":50,"ing":[[18,10.0],[14,10.0],[9,15.0],[20,10.0],[19,5.0]]},{"en":"Borani esfenaj","fa":"بورانی اسفناج","cat":"Side","port":"150 g spinach yogurt","cook":150,"ing":[[11,90.0],[30,90.0],[5,3.0],[75,0.3]]},{"en":"Sholeh zard","fa":"شله‌زرد","cat":"Dessert","port":"150 g saffron rice pudding","cook":150,"ing":[[34,25.0],[64,23.0],[70,0.05],[65,8.0],[72,0.5],[55,5.0],[32,3.0]]}],[{"en":"Flatbread","fa":"نان سنگک، بربری یا لواش","cat":"Bakery","k":275.0,"p":9.0,"note":"Pita-style flatbread"},{"en":"Cucumbers","fa":"خیار","cat":"Produce","k":15.0,"p":0.7,"note":"Fresh with peel"},{"en":"Tomatoes","fa":"گوجه‌فرنگی","cat":"Produce","k":18.0,"p":0.9,"note":"Fresh"},{"en":"Onions","fa":"پیاز","cat":"Produce","k":40.0,"p":1.1,"note":"Peeled"},{"en":"Potatoes","fa":"سیب‌زمینی","cat":"Produce","k":77.0,"p":2.0,"note":"Raw, peeled"},{"en":"Garlic","fa":"سیر","cat":"Produce","k":149.0,"p":6.4,"note":"Peeled cloves"},{"en":"Eggplant","fa":"بادمجان","cat":"Produce","k":25.0,"p":1.0,"note":"Fresh"},{"en":"Celery","fa":"کرفس","cat":"Produce","k":14.0,"p":0.7,"note":"Trimmed stalks"},{"en":"Carrots","fa":"هویج","cat":"Produce","k":41.0,"p":0.9,"note":"Raw"},{"en":"Radishes","fa":"تربچه","cat":"Produce","k":16.0,"p":0.7,"note":"Trimmed"},{"en":"Cabbage","fa":"کلم","cat":"Produce","k":25.0,"p":1.3,"note":"Fresh"},{"en":"Spinach","fa":"اسفناج","cat":"Produce","k":23.0,"p":2.9,"note":"Fresh leaves"},{"en":"Lemon","fa":"لیموترش","cat":"Produce","k":22.0,"p":0.4,"note":"Juice only"},{"en":"Sour grapes","fa":"غوره","cat":"Produce","k":60.0,"p":0.6,"note":"Fresh grapes, estimated"},{"en":"Fresh mint","fa":"نعناع تازه","cat":"Herbs","k":44.0,"p":3.3,"note":"Fresh leaves"},{"en":"Parsley","fa":"جعفری","cat":"Herbs","k":36.0,"p":3.0,"note":"Fresh"},{"en":"Cilantro","fa":"گشنیز","cat":"Herbs","k":23.0,"p":2.1,"note":"Fresh"},{"en":"Dill","fa":"شوید","cat":"Herbs","k":43.0,"p":3.5,"note":"Fresh"},{"en":"Basil","fa":"ریحان","cat":"Herbs","k":23.0,"p":3.2,"note":"Fresh"},{"en":"Tarragon","fa":"ترخون","cat":"Herbs","k":49.0,"p":3.5,"note":"Fresh herb estimate"},{"en":"Chives","fa":"تره","cat":"Herbs","k":30.0,"p":3.3,"note":"Fresh"},{"en":"Stew herbs","fa":"سبزی قورمه","cat":"Herbs","k":35.0,"p":3.0,"note":"Fresh mix, no added oil"},{"en":"Soup herbs","fa":"سبزی آش","cat":"Herbs","k":30.0,"p":2.7,"note":"Fresh mix"},{"en":"Chicken","fa":"مرغ","cat":"Meat & fish","k":120.0,"p":22.5,"note":"Skinless boneless breast"},{"en":"Beef","fa":"گوشت گوساله","cat":"Meat & fish","k":180.0,"p":21.0,"note":"Trimmed stewing beef"},{"en":"Ground meat","fa":"گوشت چرخ‌کرده","cat":"Meat & fish","k":176.0,"p":20.0,"note":"90% lean ground beef"},{"en":"Lamb","fa":"گوشت گوسفندی","cat":"Meat & fish","k":215.0,"p":19.0,"note":"Boneless, trimmed"},{"en":"Fish","fa":"ماهی","cat":"Meat & fish","k":148.0,"p":20.5,"note":"Trout fillet"},{"en":"Eggs","fa":"تخم‌مرغ","cat":"Dairy & eggs","k":143.0,"p":12.6,"note":"Without shell, 50 g per large egg"},{"en":"Feta","fa":"پنیر سفید","cat":"Dairy & eggs","k":265.0,"p":14.2,"note":"Brined cheese"},{"en":"Yogurt","fa":"ماست","cat":"Dairy & eggs","k":63.0,"p":5.3,"note":"Plain low-fat yogurt"},{"en":"Kashk","fa":"کشک","cat":"Dairy & eggs","k":110.0,"p":10.0,"note":"Liquid kashk, brand estimate"},{"en":"Butter","fa":"کره","cat":"Dairy & eggs","k":717.0,"p":0.9,"note":"Unsalted"},{"en":"Milk","fa":"شیر","cat":"Dairy & eggs","k":50.0,"p":3.3,"note":"2% milk"},{"en":"Rice","fa":"برنج ایرانی یا باسماتی","cat":"Grains","k":365.0,"p":7.13,"note":"Dry white long-grain rice"},{"en":"Wheat","fa":"گندم پوست‌کنده","cat":"Grains","k":340.0,"p":13.0,"note":"Dry grain"},{"en":"Barley","fa":"جو","cat":"Grains","k":352.0,"p":9.9,"note":"Dry pearled barley"},{"en":"Reshteh","fa":"رشته آش","cat":"Grains","k":360.0,"p":12.0,"note":"Dry wheat noodles, estimate"},{"en":"Spaghetti","fa":"ماکارونی","cat":"Grains","k":371.0,"p":13.0,"note":"Dry pasta"},{"en":"Rice flour","fa":"آرد برنج","cat":"Grains","k":366.0,"p":6.0,"note":"Dry flour"},{"en":"Wheat flour","fa":"آرد گندم","cat":"Grains","k":364.0,"p":10.3,"note":"All-purpose"},{"en":"Green beans","fa":"لوبیا سبز","cat":"Legumes","k":31.0,"p":1.8,"note":"Trimmed"},{"en":"Green peas","fa":"نخودفرنگی","cat":"Legumes","k":81.0,"p":5.4,"note":"Shelled"},{"en":"Fava beans","fa":"باقالی","cat":"Legumes","k":88.0,"p":7.9,"note":"Fresh or frozen, shelled"},{"en":"Pach baghala","fa":"پاچ باقلا","cat":"Legumes","k":88.0,"p":7.9,"note":"Fresh bean estimate"},{"en":"Lentils","fa":"عدس","cat":"Legumes","k":352.0,"p":24.6,"note":"Dry lentils"},{"en":"White beans","fa":"لوبیا سفید","cat":"Legumes","k":333.0,"p":23.4,"note":"Dry beans"},{"en":"Kidney beans","fa":"لوبیا قرمز","cat":"Legumes","k":333.0,"p":23.6,"note":"Dry beans"},{"en":"Chickpeas","fa":"نخود","cat":"Legumes","k":378.0,"p":20.5,"note":"Dry chickpeas"},{"en":"Split peas","fa":"لپه","cat":"Legumes","k":341.0,"p":24.6,"note":"Dry split peas"},{"en":"Barberries","fa":"زرشک","cat":"Dried fruit","k":300.0,"p":3.0,"note":"Dried fruit estimate"},{"en":"Raisins","fa":"کشمش","cat":"Dried fruit","k":299.0,"p":3.1,"note":"Seedless"},{"en":"Dried plums","fa":"آلو بخارا","cat":"Dried fruit","k":240.0,"p":2.2,"note":"Pitted"},{"en":"Dates","fa":"خرما","cat":"Dried fruit","k":282.0,"p":2.5,"note":"Pitted"},{"en":"Walnuts","fa":"گردو","cat":"Nuts","k":654.0,"p":15.2,"note":"Shelled kernels"},{"en":"Almonds","fa":"خلال بادام","cat":"Nuts","k":579.0,"p":21.2,"note":"Slivered"},{"en":"Tomato paste","fa":"رب گوجه‌فرنگی","cat":"Pantry","k":82.0,"p":4.3,"note":"Plain paste"},{"en":"Pomegranate paste","fa":"رب انار","cat":"Pantry","k":260.0,"p":0.5,"note":"Molasses, brand estimate"},{"en":"Verjuice","fa":"آبغوره","cat":"Pantry","k":25.0,"p":0.2,"note":"Unsweetened juice, estimate"},{"en":"Pickles","fa":"خیارشور","cat":"Pantry","k":12.0,"p":0.5,"note":"Drained"},{"en":"Mayonnaise","fa":"سس مایونز","cat":"Pantry","k":680.0,"p":1.0,"note":"Regular"},{"en":"Tahini","fa":"ارده","cat":"Pantry","k":595.0,"p":17.0,"note":"Sesame paste"},{"en":"Grape syrup","fa":"شیره انگور","cat":"Pantry","k":290.0,"p":0.5,"note":"Brand estimate"},{"en":"Sour cherry jam","fa":"مربای آلبالو","cat":"Pantry","k":250.0,"p":0.4,"note":"Brand estimate"},{"en":"Sugar","fa":"شکر","cat":"Pantry","k":387.0,"p":0.0,"note":"Granulated"},{"en":"Rosewater","fa":"گلاب","cat":"Pantry","k":0.0,"p":0.0,"note":"Unsweetened"},{"en":"Black tea","fa":"چای سیاه","cat":"Pantry","k":1.0,"p":0.0,"note":"Brewed without sugar"},{"en":"Rock candy","fa":"نبات","cat":"Pantry","k":387.0,"p":0.0,"note":"Sugar crystals"},{"en":"Dried mint","fa":"نعناع خشک","cat":"Spices","k":285.0,"p":19.9,"note":"Dried leaves"},{"en":"Dried limes","fa":"لیمو عمانی","cat":"Spices","k":250.0,"p":4.0,"note":"Dried citrus estimate"},{"en":"Saffron","fa":"زعفران","cat":"Spices","k":310.0,"p":11.4,"note":"Threads"},{"en":"Turmeric","fa":"زردچوبه","cat":"Spices","k":312.0,"p":9.7,"note":"Ground"},{"en":"Cinnamon","fa":"دارچین","cat":"Spices","k":247.0,"p":4.0,"note":"Ground"},{"en":"Sumac","fa":"سماق","cat":"Spices","k":250.0,"p":5.0,"note":"Ground spice estimate"},{"en":"Cardamom","fa":"هل","cat":"Spices","k":311.0,"p":10.8,"note":"Ground"},{"en":"Salt","fa":"نمک","cat":"Basics","k":0.0,"p":0.0,"note":"Table salt"},{"en":"Black pepper","fa":"فلفل سیاه","cat":"Basics","k":251.0,"p":10.4,"note":"Ground"},{"en":"Cooking oil","fa":"روغن پخت‌وپز","cat":"Basics","k":884.0,"p":0.0,"note":"Oil retained in the dish"},{"en":"Sour cherries","fa":"آلبالو","cat":"Produce","k":50.0,"p":1.0,"note":"Pitted, unsweetened"},{"en":"Piroshki dough","fa":"خمیر پیراشکی","cat":"Bakery","k":280.0,"p":8.0,"note":"Prepared dough, brand estimate"},{"en":"Mushrooms","fa":"قارچ","cat":"Produce","k":22.0,"p":3.1,"note":"Raw white mushrooms"},{"en":"Penne","fa":"پاستا پنه","cat":"Grains","k":371.0,"p":13.0,"note":"Dry pasta"},{"en":"Cream","fa":"خامه","cat":"Dairy & eggs","k":340.0,"p":2.8,"note":"35% cream"}]];
+// Original, deterministic dish illustrations. No external assets.
+const thumbnails=new Map();
+function dishArt(id){
+ if(thumbnails.has(id))return thumbnails.get(id);
+ const el=document.createElement('canvas');el.width=el.height=340;
+ const c=el.getContext('2d');c.scale(3.4,3.4);c.translate(50,50);
+ let seed=73+id*713;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296),pi=Math.PI,
+ pick=a=>a[Math.floor(rng()*a.length)],pos=(r=36)=>{const a=rng()*pi*2,b=Math.sqrt(rng())*r;return [Math.cos(a)*b,Math.sin(a)*b]};
+ function oval(x,y,w,h,color,angle=0){c.fillStyle=color;c.beginPath();c.ellipse(x,y,w,h,angle,0,2*pi);c.fill()}
+ function rect(x,y,w,h,color,a=0,rad=2){c.save();c.translate(x,y);c.rotate(a);c.fillStyle=color;c.beginPath();c.roundRect(-w/2,-h/2,w,h,rad);c.fill();c.restore()}
+ const disc=(r,col)=>oval(0,0,r,r,col);
+ function light(x,y,r,a,b){let grad=c.createRadialGradient(x-r*.35,y-r*.5,0,x,y,r);grad.addColorStop(0,a);grad.addColorStop(1,b);return grad}
+ const rim=pick(['#256b74','#426a7d','#156568','#b65d40','#295b4b']);
+ c.shadowColor='#38240f52';c.shadowBlur=14;c.shadowOffsetY=7;disc(44,'#e1d5be');c.shadowColor='transparent';
+ disc(44,light(-2,-3,49,'#fffef7','#e6d9bf'));disc(43,rim);disc(41.7,'#fff9e9');
+ for(let i=0;i<44;i++){c.rotate(pi/22);oval(0,40,1.7,0.75,rim,i%2?.48:-.48)}
+ disc(38.5,rim);disc(37.8,'#fef7e5');disc(36.7,'#d6c3a1');
+ const leaf=['#406e2b','#73a13d','#849931','#284e29','#588e3a'],rice=['#fdf6de','#fffefa','#f7e5ba','#faf1d2'],red=['#ed6543','#c4341d','#f29860','#b83321'],gold=['#ffc23f','#ffdc59','#efa51a','#f6c34f'],brown=['#80371d','#994d23','#b8672a','#692814'];
+ const stew=['#33421b','#b54818','#63311c','#a44321','#6d782c','#bd5f26','#ac571d','#934522'];
+ const grow=(n,r,fn)=>{for(let i=0;i<n;i++)fn(...pos(r),rng()*pi)};
+ function meat(x,y,a,tone=0,w=10,h=9){let [hi,lo]=[['#b86b36','#582315'],['#ffc24a','#aa4111'],['#af6533','#45251b'],['#c27148','#4a1c12']][tone];rect(x+1,y+1,w+1,h+1,'#32170d77',a,2.5);rect(x,y,w,h,lo,a,2.5);rect(x-.6,y-1,w*.9,h*.77,hi,a,2);for(let i=0;i<7;i++){let [dx,dy]=pos(Math.min(w,h)*.35);oval(x+dx,y+dy,.9,.45,pick([lo,'#ffcf7355']),a)}}
+ function tomato(x,y){oval(x,y,8,8,light(x,y,8,'#ff733c','#a8200a'));for(let k=0;k<6;k++){let [u,v]=pos(6);oval(x+u,y+v,1.4,.6,'#722409',k)}}
+ function herbs(x,y){for(let i=0;i<7;i++){let a=i*.91;oval(x+3.1*Math.cos(a),y+3.1*Math.sin(a),4.3,1.8,pick(leaf),a)}}
+ function lime(x,y){oval(x,y,8,8,'#85933d');oval(x,y,7.3,7.3,'#fff3b0');for(let j=0;j<8;j++){let a=j*pi/4;oval(x+3.7*Math.cos(a),y+3.7*Math.sin(a),2.8,1.25,'#c8d368',a)}}
+ c.save();c.beginPath();c.arc(0,0,36.2,0,pi*2);c.clip();
+ if(id<8){
+  disc(37,stew[id]);grow(750,36,(x,y,a)=>oval(x,y,rng()*2+.3,.8,id===0||id===4?pick(['#263310','#666c28','#9d9a32','#404518']):pick(['#ffad3066','#63220c77','#ffd24555']),a));
+  grow(8,30,(x,y,a)=>meat(x,y,a,id===5?1:0));
+  if(id===0){grow(17,32,(x,y,a)=>oval(x,y,3.7,2.45,light(x,y,3.5,'#bf5030','#591813'),a));oval(13,15,7,7,light(13,15,7,'#675023','#1a1409'));herbs(-7,-4)}
+  if(id===1){grow(49,34,(x,y)=>oval(x,y,1.8,1.7,'#eead39'));grow(13,18,(x,y)=>rect(x,y,23,2.8,pick(gold),rng()-.4))}
+  if(id===2){grow(35,28,(x,y,a)=>oval(x,y,2.1,1.7,light(x,y,2,'#ff6253','#8a0b19'),a));herbs(8,3)}
+  if(id===3){for(let x of [-20,0,20]){oval(x,0,8,27,'#491d17',.46);oval(x-1,-2,5,24,'#a45524',.46)}tomato(15,14)}
+  if(id===4)grow(30,32,(x,y,a)=>rect(x,y,11,4,pick(['#97a54e','#899039','#627123']),a));
+  if(id===5){meat(0,1,.6,1,40,23);grow(8,31,(x,y)=>oval(x,y,5,4,'#5f2018'))}
+  if(id>=6)grow(28,33,(x,y,a)=>rect(x,y,id===6?5:9,id===6?5:8,pick(id===6?gold:['#e78a36','#eabd67','#ba4122']),a));
+ }else if(id<20||id===27||id===28){
+  const base=id===9||id===10||id===14?gold:id===27?red:rice;
+  disc(37,base[2]);grow(700,36,(x,y,a)=>oval(x,y,2.6,.85,pick(y<4&&x<7&&base===rice&&id<19?gold:base),a));
+  if([10,12,13,15].includes(id))grow(126,35,(x,y,a)=>rect(x,y,id===10?7:4,2.4,pick(leaf),a));
+  if([10,11,15,16].includes(id))grow(45,32,(x,y,a)=>oval(x,y,3,2.2,pick(id===16?['#b01a35','#881f3c']:brown),a));
+  if([8,9,11].includes(id))grow(71,25,(x,y,a)=>oval(x,y,2.2,1.3,pick(id===11?brown:['#b3272b','#e24337','#970b14']),a));
+  if(id===8||id===12){meat(12,13,.65,id===8?1:0,30,21);meat(1,3,.75,id===8?1:0,28,12)}
+  if(id===13){meat(9,3,1,3,46,20);lime(-15,-11)}
+  if(id>=17&&id<=19){c.rotate(-.68);for(let y of [-8,7])for(let x=-22;x<25;x+=id===17?12:7)meat(x,y,.04,id===17?1:2,id===17?12:8,13);tomato(-9,22);tomato(8,22);herbs(19,-19)}
+  if(id===27||id===28){grow(75,34,(x,y,a)=>{c.beginPath();c.strokeStyle=pick(id===27?['#da681f','#feb74d','#992a13']:['#b99353','#f9d88e','#fff1c2']);c.lineWidth=id===27?1.7:4;c.arc(x,y,7,a,a+2.4);c.stroke()});herbs(0,0)}
+ }else if(id===32||id===34){
+  disc(36,'#548039');grow(220,35,(x,y,a)=>rect(x,y,6,6,pick(id===32?[...red,'#8dba61','#d7edaa','#f3d2d3','#679c4d']:[...leaf,'#faf5dc','#e54853']),a,.8));herbs(0,1)
+ }else if([20,21,24,26].includes(id)){
+  for(let j=0;j<5;j++){let a=j*2*pi/5;let x=19*Math.cos(a),y=19*Math.sin(a);oval(x,y,17,11,light(x,y,16,id===20?'#799640':'#f1ad42',id===20?'#263614':'#8a3514'),a+.95);grow(35,9,(u,v,b)=>oval(x+u,y+v,1.3,.7,pick(id===20?leaf:brown),b))}
+  herbs(0,0);if(id!==26)tomato(-19,17)
+ }else{
+  const base=({22:'#cc642d',23:'#a87941',25:'#f1d8a7',29:'#54652e',30:'#dfb268',31:'#f4efe2',33:'#f9f5e9',35:'#c9d3a2',36:'#f8bc21'})[id];
+  disc(37,base);grow(120,34,(x,y,a)=>oval(x,y,2.2,1.1,pick(id===36?gold:id===22||id===30?[...red,...gold]:['#608348bb','#dbc49a99','#ffffedcc','#a7ba72']),a));
+  if(id===23||id===29){c.beginPath();c.strokeStyle='#f8ecd6';c.lineWidth=3;for(let j=0;j<19;j+=.08)c.lineTo(1.5*j*Math.cos(j),1.5*j*Math.sin(j));c.stroke()}
+  if(id===36){for(let j=0;j<8;j++){c.rotate(pi/4);oval(0,13,2,12,'#954c19');oval(4,21,1.4,4,'#6e8e44',.4)}}else herbs(-4,2)
+ }
+ c.restore();const url=el.toDataURL('image/webp',.85);thumbnails.set(id,url);return url;
+}
+
+const $=id=>document.getElementById(id);
+const paths={
+book:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14',
+bag:'M4 8h16l1 13H3L4 8ZM8 10V6a4 4 0 0 1 8 0v4',
+share:'M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2',
+mail:'M2 5h20v14H2ZM2 6l10 8 10-8',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',close:'M6 6l12 12M18 6 6 18',
+plus:'M5 12h14M12 5v14',check:'M5 12l5 5L20 6',arrow:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',
+link:'M10 13a5 5 0 0 0 7 .5l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.5l-4 4a5 5 0 0 0 7 7l2-2',
+copy:'M8 8h12v13H8zM4 16H3V3h12v1',save:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5',print:'M6 9V3h12v6M5 17H2V9h20v8h-3M6 14h12v7H6z'};
+const icon=(i,n=18)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
+document.querySelector('.trim').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><pattern id="motif" width="32" height="14" patternUnits="userSpaceOnUse"><path d="M0 7 7 0 16 7 25 0 32 7 25 14 16 7 7 14Z" stroke="#90b69a" fill="none"/><path d="M3 7 7 3 11 7 7 11Z" fill="#edc379"/><circle cx="25" cy="7" r="2.6" fill="#f8f2dd"/></pattern></defs><rect width="100%" height="14" fill="url(#motif)"/></svg>';
+const round=n=>Math.round(n).toLocaleString('en-CA'),dec=n=>String(Math.round(n*10)/10),grams=n=>Number(n.toFixed(3))+' g',qty=(n,word)=>n+' '+word+(n===1?'':'s');
+const label=['All','Stews','Rice','Kebabs','Light meals','Pasta','Soups','Sides','Dessert'],cats=['All','Stew','Rice','Kebab','Light meal','Pasta','Soup','Side','Dessert'];
+const clean=s=>s.toLowerCase().normalize('NFKD').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c\u0640\u064b-\u065f\u0300-\u036f-]/g,'');
+foods.forEach((f,i)=>{
+ f.i=i;f.k=f.p=f.raw=0;f.terms=clean(f.en+f.fa+f.cat+f.ing.map(([j,w])=>{let g=ingredients[j];f.k+=w*g.k/100;f.p+=w*g.p/100;f.raw+=w;return g.en+g.fa}).join(' '));
+});
+let cat=0,shop=false,checks=new Set(),plan=new Map(),timer,example=false,shared=false,persist=true;
+const storageKey='sofreh-menu-v1:'+location.pathname;
+const local=location.protocol==='file:', sharedKey=location.hash.startsWith('#v1=')?location.hash.slice(4):null;
+function valid(p){return Array.isArray(p)&&p.length<=37&&p.every(x=>Array.isArray(x)&&x.length===2&&Number.isInteger(x[0])&&foods[x[0]]&&Number.isInteger(x[1]*2)&&x[1]>=.5&&x[1]<=99)&&new Set(p.map(x=>x[0])).size===p.length}
+function unpack(code){
+ if(code.length>500||!/^\d{1,2}-\d{1,3}(,\d{1,2}-\d{1,3})*$/.test(code))return null;
+ const entries=code.split(',').map(x=>{const [i,n]=x.split('-').map(Number);return [i,n/2]});return valid(entries)?entries:null
+}
+function load(){
+ if(sharedKey!==null){const a=unpack(sharedKey);if(a){plan=new Map(a);shared=true;return}notify('Invalid link. Showing your saved plan instead.')}
+ try{const a=JSON.parse(localStorage.getItem(storageKey));if(a&&valid(a.entries)){plan=new Map(a.entries);checks=new Set(a.checked||[]);example=!!a.example;return}}catch{persist=false}
+ example=true;plan=new Map([[8,1],[20,1],[32,1]]);
+}
+function save(){
+ if(shared)return;
+ try{localStorage.setItem(storageKey,JSON.stringify({entries:[...plan],checked:[...checks],example}))}catch{persist=false}
+}
+function link(){
+ if(local||!plan.size)return '';
+ const url=new URL(location.href);url.search='';url.hash='v1='+[...plan].map(([i,n])=>i+'-'+(n*2)).join(',');return url.href
+}
+function total(){
+ let count=0,k=0,p=0,mass=0,mains=0,extras=0,raw=0;
+ const need=ingredients.map(()=>0);
+ for(const [i,n] of plan){
+ const f=foods[i];count+=n;k+=f.k*n;p+=f.p*n;mass+=f.cook*n;raw+=f.raw*n;
+ if(['Side','Dessert'].includes(f.cat))extras+=n;else mains+=n;
+ f.ing.forEach(([j,w])=>need[j]+=w*n);
+ }
+ const groups=new Map();need.forEach((v,i)=>{if(!v)return;let c=ingredients[i].cat;if(!groups.has(c))groups.set(c,[]);groups.get(c).push(i)});
+ return {count,k,p,mass,raw,mains,extras,need,groups,items:need.filter(Boolean).length}
+}
+function notify(msg){let el=$('notice');el.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>el.textContent='',3500)}
+function change(i,n){
+ const before=total().need;
+ if(n<=0)plan.delete(i);else plan.set(i,Math.min(99,Math.max(.5,Math.round(n*2)/2)));
+ example=false;const after=total().need;checks.forEach(j=>{if(before[j]!==after[j])checks.delete(j)});save();render()
+}
+function filter(){
+ $('filters').innerHTML=label.map((t,i)=>'<button data-filter="'+i+'" aria-pressed="'+(cat===i)+'" class="'+(cat===i?'on':'')+'">'+t+'</button>').join('');
+}
+function cards(){
+ const key=clean($('search').value);
+ $('resetSearch').hidden=!key;
+ const a=foods.filter(f=>(!cat||f.cat===cats[cat])&&f.terms.includes(key));
+ const sort=$('sort').value;if(sort!=='normal')a.sort((x,y)=>sort==='name'?x.en.localeCompare(y.en):sort==='protein'?y.p-x.p:x.k-y.k);
+ $('found').textContent=a.length+(a.length===1?' dish':' dishes');
+ $('cards').innerHTML=a.map(f=>{
+ const yes=plan.has(f.i);
+ return '<article class="card '+(yes?'picked':'')+'"><img width="104" height="104" alt="" src="'+dishArt(f.i)+'"><div class="text"><button class="openDish" data-detail="'+f.i+'">'+f.en+'</button><bdi lang="fa" dir="rtl" class="fa">'+f.fa+'</bdi><div class="nutrition"><span>'+round(f.k)+' kcal</span><i></i><span>'+dec(f.p)+' g protein</span></div></div><button class="add" aria-pressed="'+yes+'" aria-label="'+(yes?'Remove ':'Add ')+f.en+'" data-add="'+f.i+'">'+icon(yes?'check':'plus',20)+'</button></article>'
+ }).join('')||'<div class="empty"><h3>No dishes found</h3><p>Try another name or ingredient.</p><button class="secondary" data-action="reset">Show all dishes</button></div>';
+}
+function steps(i,n){
+ return '<div class="step"><button data-delta="-1" data-id="'+i+'" aria-label="Decrease servings for '+foods[i].en+'" '+(n<=.5?'disabled':'')+'>−</button><input type="number" min=".5" step=".5" max="99" inputmode="decimal" value="'+n+'" data-count="'+i+'" aria-label="Servings of '+foods[i].en+'"><button data-delta="1" data-id="'+i+'" aria-label="Increase servings for '+foods[i].en+'" '+(n>=99?'disabled':'')+'>+</button></div>'
+}
+function drawPlan(){
+ const t=total(),empty=!plan.size;
+ $('badge').textContent=t.items;$('share').disabled=$('email').disabled=$('clear').disabled=empty;
+ $('planLead').textContent=(example?'Example · ':shared?'Shared copy · ':'')+plan.size+' dishes · '+qty(t.count,'serving');
+ $('chosen').innerHTML=[...plan].map(([i,n])=>'<div class="choice"><div style="flex:1"><button data-detail="'+i+'" class="label">'+foods[i].en+'</button><p>'+round(foods[i].k*n)+' kcal · '+dec(foods[i].p*n)+' g protein</p></div>'+steps(i,n)+'<button class="remove" aria-label="Remove '+foods[i].en+' from plan" data-add="'+i+'">'+icon('close',17)+'</button></div>').join('')||'<div class="empty"><h3>Start with a dish</h3><p>Use the + button to add a serving.</p><button class="link" data-action="example">Load example plan</button></div>';
+ $('totals').innerHTML=[[t.mains,'Meal servings'],[round(t.k),'Total kcal'],[dec(t.p)+' g','Protein']].map(([n,l])=>'<div class="stat"><b>'+n+'</b><small>'+l+'</small></div>').join('');
+ $('switch').innerHTML=shop?icon('back')+'Edit meals':icon('bag')+'View grocery list'+(t.items?' ('+t.items+')':'');
+ $('context').innerHTML=(t.extras?qty(t.extras,'side or dessert serving')+' counted separately.<br>':'')+(shared?'<button class="link" data-action="keep">Save as my plan</button> · <button class="link" data-action="return">My previous plan</button>':persist?'Saved on this device.':'Storage unavailable. Copy your plan before leaving.');
+ $('mini').innerHTML=qty(t.count,'serving')+' · '+round(t.k)+' kcal<span>Review plan ↑</span>';
+ $('mobileShop').textContent=shop?'Edit meals':'Groceries ('+t.items+')'
+}
+function groceries(){
+ const t=total(),showAll=!$('hideDone').checked;
+ $('gSub').textContent=qty(t.items,'ingredient')+' · '+checks.size+' checked · '+qty(t.count,'serving');
+ $('uncheck').disabled=!checks.size;
+ let html='';
+ for(const [group,ids] of t.groups){
+  const visible=ids.filter(i=>showAll||!checks.has(i));if(!visible.length)continue;
+  html+='<div class="group"><h3>'+group+'<small>'+ids.filter(i=>checks.has(i)).length+' / '+ids.length+'</small></h3>';
+  for(const j of visible){
+   const g=ingredients[j],done=checks.has(j);
+   html+='<label class="grocery '+(done?'done':'')+'"><input type="checkbox" data-check="'+j+'" '+(done?'checked':'')+'><div><b>'+g.en+'</b><bdi lang="fa" dir="rtl" class="fa">'+g.fa+'</bdi><small>'+g.note+'</small></div><strong>'+grams(t.need[j])+(g.en==='Eggs'?'<small>'+qty(Math.ceil(t.need[j]/50),'large egg')+'</small>':'')+'</strong></label>'
+  }html+='</div>';
+ }
+ $('groups').innerHTML=html||'<div class="empty"><h3>'+(t.items?'Everything is checked':'Your grocery list is empty')+'</h3><p>'+(t.items?'Uncheck an item to bring it back.':'Add dishes to calculate what you need.')+'</p><button class="secondary" data-action="plan">Go to meal planner</button></div>';
+}
+function render(){
+ $('browse').hidden=shop;$('grocery').hidden=!shop;
+ for(const [id,state] of [['shopping',shop],['planner',!shop]]){$(id).classList.toggle('active',state);$(id).setAttribute('aria-pressed',String(state))}
+ if(shop)groceries();else cards();drawPlan()
+}
+function page(which){shop=which;render();window.scrollTo(0,0)}
+function modal(title,html){
+ $('dialogBox').innerHTML='<div class="row"><h2 id="dialogTitle">'+title+'</h2><button aria-label="Close" class="close" data-action="close">'+icon('close',22)+'</button></div>'+html+'<p role="status" id="feedback"></p>';
+ if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0
+}
+function detail(i){
+ const f=foods[i],n=plan.get(i)||1;
+ modal(f.en,'<bdi class="fa" dir="rtl" lang="fa">'+f.fa+'</bdi><div class="facts"><b>One serving · '+round(f.k)+' kcal · '+dec(f.p)+' g protein</b><br>'+f.port+'<br>'+grams(f.raw)+' raw ingredients before adding water</div><h3>Raw ingredients</h3><table><thead><tr><th>Ingredient</th><th>Per serving</th><th>'+qty(n,'serving')+'</th></tr></thead><tbody>'+f.ing.map(([j,w])=>'<tr><td>'+ingredients[j].en+'<bdi class="fa" dir="rtl" lang="fa">'+ingredients[j].fa+'</bdi></td><td>'+grams(w)+'</td><td>'+grams(w*n)+'</td></tr>').join('')+'</tbody></table><p>Weigh grains dry and meat without bones. Cooked weight is an estimate.</p>'+(plan.has(i)?'<div class="row"><b>Servings in plan</b>'+steps(i,n)+'</div><button class="primary wide" data-action="close">Done</button>':'<button class="primary wide" data-add="'+i+'">Add to plan</button>'))
+}
+function summary(bilingual=false,details=true){
+ const t=total();
+ const a=['Sofreh | Persian meal plan',plan.size+' dishes, '+qty(t.mains,'meal serving')+', '+qty(t.extras,'side or dessert serving'),qty(t.count,'total serving')+' | '+round(t.k)+' kcal | '+dec(t.p)+' g protein','Raw ingredients: '+grams(t.raw)+' | Cooked portions: '+grams(t.mass)];
+ if(link())a.push('','Open this plan:',link());
+ a.push('','MENU');
+ for(const [i,n] of plan){const f=foods[i];a.push(n+' x '+f.en+(bilingual?' ('+f.fa+')':'')+(details?' | '+round(f.k*n)+' kcal, '+dec(f.p*n)+' g protein | '+grams(f.cook*n)+' cooked':''))}
+ a.push('','GROCERIES ('+t.items+')');
+ for(const [group,ids] of t.groups){
+ a.push('',group.toUpperCase());
+ for(const j of ids){let g=ingredients[j];a.push('- '+g.en+(bilingual?' ('+g.fa+')':'')+': '+grams(t.need[j])+(g.en==='Eggs'?' ('+qty(Math.ceil(t.need[j]/50),'large egg')+')':''))}
+ }
+ a.push('','Dry grains and pulses, boneless meat, trimmed produce. Excludes water. Nutrition and cooked portions are estimates.');
+ return a.join('\n')
+}
+function mailURI(text){
+ return 'mailto:?subject='+encodeURIComponent('Sofreh meal plan and groceries | '+qty(total().mains,'meal serving'))+'&body='+encodeURIComponent(text.replace(/\n/g,'\r\n'))
+}
+function mail(){
+ if(!plan.size)return;
+ const full=summary(false,true),compact=summary(false,false);
+ let body=full;
+ if(mailURI(body).length>1850)body=compact;
+ if(mailURI(body).length>1850){
+  if(!link()){share();$('feedback').textContent='This plan is large. Copy the full summary into your email or attach the downloaded list.';return}
+  const t=total();body=['Sofreh | Persian meal plan',plan.size+' dishes, '+qty(t.mains,'meal serving')+', '+qty(t.extras,'side or dessert serving'),round(t.k)+' kcal | '+dec(t.p)+' g protein | '+t.items+' grocery items','','Open the full menu and grocery list:',link()].join('\n');
+  modal('Email a large plan','<p>This list may be too long for an email link. Send the totals and a link to the complete plan, or copy the entire list into your email.</p><textarea readonly id="preview" aria-label="Full grocery summary"></textarea><div class="actions"><button id="shortmail" class="primary">'+icon('mail')+'Email plan link</button><button data-action="copy" class="secondary">'+icon('copy')+'Copy full text</button><button data-action="download" class="secondary">'+icon('save')+'Save text file</button></div>');
+  $('preview').value=full;$('shortmail').onclick=()=>draft(body);return;
+ }
+ draft(body)
+}
+function draft(body){
+ if(!$('modal').open)share();
+ $('feedback').textContent='Choose a recipient and send from your email app. If it does not open, copy the summary below or save it as a file.';
+ location.href=mailURI(body);
+}
+function share(){
+ if(!plan.size)return;
+ modal('Share your plan','<p>'+(local?'This offline file supports email, copying and downloads. Plan links work on the published page.':'A plan link opens an editable copy of these dishes and servings. Anyone with the link can view it. Checked groceries stay on this device.')+'</p><div class="actions"><button data-action="mail" class="primary">'+icon('mail')+'Email summary</button>'+(link()?'<button data-action="link" class="secondary">'+icon('link')+'Copy plan link</button>':'')+(navigator.share?'<button data-action="native" class="secondary">'+icon('share')+'Share via…</button>':'')+'<button data-action="copy" class="secondary">'+icon('copy')+'Copy summary</button><button data-action="download" class="secondary">'+icon('save')+'Download list</button></div><p>Preview the full summary</p><textarea readonly id="preview" aria-label="Summary for sharing"></textarea><p>Email opens a draft. Long plans use a shorter email with a link to the full list.</p>');
+ $('preview').value=summary(true)
+}
+async function copy(text,done){
+ try{await navigator.clipboard.writeText(text);$('feedback').textContent=done}
+ catch{const box=$('preview');box.value=text;box.focus();box.select();try{if(document.execCommand('copy')){$('feedback').textContent=done;box.value=summary(true);return}}catch{}$('feedback').textContent='Select and copy the highlighted text.'}
+}
+function download(){
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+summary(true)],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.download='Sofreh-shopping-list.txt';a.href=url;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function about(){
+ modal('About the portions','<p>Each recipe starts with one cooked serving. Use the + and − buttons for whole servings, or type 0.5 to 99 in half servings.</p><p><b>Meal count.</b> A meal is one serving of a dish, excluding sides and dessert. Calories and protein include everything you select.</p><p><b>What to buy.</b> The grocery list combines edible raw weights for all servings. Rice, pasta and dried pulses are weighed dry. Meat excludes bones. Eggs are rounded up for shopping. Water and package waste are excluded.</p><p><b>Estimates.</b> Quantities use sample recipes. Results vary by brand, trimming, oil and cooking method. Nutrition references include <a target="_blank" rel="noopener noreferrer" href="https://fdc.nal.usda.gov/">USDA FoodData Central</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/nutrient-data/nutrient-value-some-common-foods-2008.html">Health Canada</a>.</p><p>This page contains the recipe data. Later spreadsheet edits will not sync automatically. Your own menu stays in this browser unless you share it.</p>')
+}
+function blank(){plan.clear();checks.clear();example=false;save();render()}
+function base(){history.replaceState(null,'',location.pathname+location.search);shared=false}
+function reset(){cat=0;$('search').value='';filter();cards();$('filters').scrollLeft=0}
+function closeDialog(){$('modal').close()}
+function setServing(i,n){
+ const open=$('modal').open;const y=$('modal').scrollTop;
+ change(i,n);if(open){detail(i);$('modal').scrollTop=y}
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const v=b.dataset;
+ if('filter'in v){cat=+v.filter;for(const el of $('filters').children){const on=+el.dataset.filter===cat;el.classList.toggle('on',on);el.setAttribute('aria-pressed',String(on))}cards();return}
+ if('detail'in v){detail(+v.detail);return}
+ if('add'in v){
+  const i=+v.add,added=!plan.has(i);if($('modal').open)closeDialog();
+  change(i,added?1:0);
+  if(added){$('chosen').scrollTop=$('chosen').scrollHeight;notify(foods[i].en+' added')}
+  if(e.detail===0)document.querySelector('[data-add="'+i+'"]')?.focus({preventScroll:true});
+  return
+ }
+ if('delta'in v){
+  const i=+v.id;setServing(i,Math.max(.5,plan.get(i)+Number(v.delta)));
+  const parent=$('modal').open?$('dialogBox'):$('chosen');parent.querySelector('[data-id="'+i+'"][data-delta="'+v.delta+'"]')?.focus({preventScroll:true});return
+ }
+ const actions={close:closeDialog,mail,download,copy:()=>copy(summary(true),'Full summary copied.'),link:()=>copy(link(),'Plan link copied.'),reset,plan:()=>page(false),
+ example:()=>{example=true;plan=new Map([[8,1],[20,1],[32,1]]);save();render()},
+ keep:()=>modal('Save this plan?','<p>This will replace the saved plan on this device.</p><div class="actions"><button class="secondary" data-action="close">Cancel</button><button class="primary" data-action="replace">Save plan</button></div>'),
+ replace:()=>{base();save();closeDialog();render();notify('Plan saved on this device.')},
+ return:()=>{base();location.reload()},
+ clear:()=>{closeDialog();blank()},
+ native:async()=>{try{let t=total();await navigator.share(link()?{title:'Sofreh meal plan',text:t.mains+' meal servings, '+t.items+' groceries',url:link()}:{title:'Sofreh meal plan',text:summary(true)})}catch(err){if(err.name!=='AbortError')$('feedback').textContent='Use Copy summary instead.'}}
+ };
+ if(actions[v.action])await actions[v.action]()
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.matches('[data-count]')){let n=Number(el.value);if(!Number.isFinite(n)||n<.5||n>99||!Number.isInteger(n*2)){el.value=plan.get(+el.dataset.count);if($('modal').open)$('feedback').textContent='Enter 0.5 to 99 in half servings.';else notify('Enter 0.5 to 99 in half servings.');return}setServing(+el.dataset.count,n)}
+ if(el.matches('[data-check]')){const j=+el.dataset.check;if(el.checked)checks.add(j);else checks.delete(j);save();groceries()}
+});
+$('planner').onclick=()=>page(false);$('home').onclick=e=>{e.preventDefault();page(false);reset()};
+$('shopping').onclick=()=>page(true);$('switch').onclick=$('mobileShop').onclick=()=>page(!shop);
+$('clear').onclick=()=>modal('Clear your plan?','<p>Remove all dishes and checked groceries from this plan?</p><div class="actions"><button class="secondary" data-action="close">Cancel</button><button data-action="clear" class="primary">Clear all</button></div>');
+$('resetSearch').onclick=()=>{$('search').value='';cards();$('search').focus()};
+$('search').oninput=cards;$('sort').onchange=cards;$('share').onclick=share;$('email').onclick=mail;$('about').onclick=about;
+$('uncheck').onclick=()=>{checks.clear();save();groceries()};$('hideDone').onchange=groceries;
+$('mini').onclick=()=>$('plan').scrollIntoView({behavior:'smooth',block:'start'});
+$('modal').onclick=e=>{if(e.target===$('modal'))closeDialog()};
+window.addEventListener('hashchange',()=>location.reload());
+load();filter();render();
+
+</script></body></html>
