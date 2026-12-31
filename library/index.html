@@ -20,139 +20,154 @@ nav a{font-size:14px;font-weight:600;text-decoration:none;color:var(--green);bac
 nav a:hover{background:var(--light);border-color:#a9beb1}
 a:focus-visible{outline:3px solid #c68d4b;outline-offset:3px}
 main{padding:38px 0 52px}
-h1,h2{font:500 1em/1.12 var(--serif);letter-spacing:-.04em;margin:0}
+h1,h2,h3{font:500 1em/1.12 var(--serif);letter-spacing:-.04em;margin:0}
 h1{font-size:clamp(36px,3.55vw,54px);margin-bottom:35px}
-h2{font-size:30px;margin-bottom:17px}
+h2{font-size:30px;margin-bottom:20px}
+h3{font-size:19px;color:var(--muted);margin-bottom:12px}
+.status-group+.status-group{margin-top:25px}
 section+section{margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
 figure{margin:0;min-width:0}
 .cover{border:1px solid var(--line);border-radius:14px;padding:6px;background:var(--card);aspect-ratio:2/3;overflow:hidden;box-shadow:0 2px 8px #182a1909}
 .cover img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px;color:var(--muted);font-size:12px}
-.videos{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.videos .cover{aspect-ratio:16/9}
 .empty{color:var(--muted);margin:0}
 footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:14px}
-@media(max-width:640px){.bar{display:block;padding:17px 0 14px}.logo{font-size:29px}nav{margin-top:14px;gap:6px}nav a{padding:7px 12px;font-size:13px}main{padding:26px 0 35px}h1{margin-bottom:25px}h2{font-size:26px}.shelf{grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:9px}.cover{padding:4px;border-radius:11px}.videos{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}section+section{margin-top:28px;padding-top:22px}}
+@media(max-width:640px){.bar{display:block;padding:17px 0 14px}.logo{font-size:29px}nav{margin-top:14px;gap:6px}nav a{padding:7px 12px;font-size:13px}main{padding:26px 0 35px}h1{margin-bottom:25px}h2{font-size:26px}.shelf{grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:9px}.cover{padding:4px;border-radius:11px}section+section{margin-top:28px;padding-top:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="wrap bar"><a class="logo" href="/library/">Media Shelf</a><nav aria-label="Media categories"><a href="#books">Books</a><a href="#movies">Movies</a><a href="#series">TV Series</a><a href="#videos">Videos</a></nav></div></header>
+<header><div class="wrap bar"><a class="logo" href="/library/">Media Shelf</a><nav aria-label="Media categories"><a href="#books">Books</a><a href="#movies">Movies</a><a href="#series">TV Series</a></nav></div></header>
 <main class="wrap"><h1>My library</h1>
   <section id="books" aria-labelledby="books-title"><h2 id="books-title">Books</h2>
+    <div class="status-group" id="books-done"><h3>Done</h3>
     <div class="shelf books">
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1225908669i/5507388.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1672231189i/922300.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1467233801i/30813755.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1753701508i/276123.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1373434209i/17672201.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1352876575i/1775899.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1709043680i/171942.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1306825678i/11502462.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1571472681i/10219727.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1211556702i/538565.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1709042031i/1564700.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1329517188i/1180468.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1225979408i/659063.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1608047072i/253146.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1254328502i/230131.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1524524037i/3286437.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1503583889i/1489339.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1760266318i/23383670.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1212581959i/618302.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1230412435i/6046641.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1525518674i/300905.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1766947206i/66610.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1712466827i/364826.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1680542672i/148849.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1613141648i/1754670.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1709093678i/2069939.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1709092104i/439979.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1783252228i/326272.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1722153506i/1775860.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1760209434i/6924815.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1230465570i/6048264.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1752920292i/6790861.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1783938876i/58255.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1506536288i/5291294.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1787992679i/202898009.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1390747614i/8882686.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1760210931i/328168.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1709042031i/1564700.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1525518674i/300905.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1712466827i/364826.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1672231189i/922300.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1254328502i/230131.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1753185339i/431783.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1329517188i/1180468.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1709093678i/2069939.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1225908669i/5507388.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1760266318i/23383670.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1571472681i/10219727.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1230412435i/6046641.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1709092104i/439979.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1787992679i/202898009.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1503583889i/1489339.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1212581959i/618302.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1709043680i/171942.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1211556702i/538565.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1225979408i/659063.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1613141648i/1754670.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1352876575i/1775899.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1766947206i/66610.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1390747614i/8882686.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1608047072i/253146.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1760210931i/328168.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1230465570i/6048264.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1467233801i/30813755.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1760209434i/6924815.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1783938876i/58255.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1753701508i/276123.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1306825678i/11502462.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+    </div>
+    </div>
+    <div class="status-group" id="books-pending"><h3>Not done</h3>
+    <div class="shelf books">
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1506536288i/5291294.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1752920292i/6790861.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1783252228i/326272.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1524524037i/3286437.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+    </div>
     </div>
   </section>
   <section id="movies" aria-labelledby="movies-title"><h2 id="movies-title">Movies</h2>
+    <div class="status-group" id="movies-done"><h3>Done</h3>
     <div class="shelf movies">
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNTcyNmJlZmQtNDUwYy00NDBjLTg1NGQtYTY2Y2UxMWM3NmI1XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BN2JjOGQ1OGMtZmUwYS00YmQ2LTllNzQtZjU2YjY1NzM2NzJjXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MzI@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZTUwODQ5N2QtMGM3Ny00YTk1LWJlZTctMTE5ZTAzNTMwOGQxXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNTNlYTY0NDgtYjc2Ny00YjU2LWFkYTEtMThlODc5MDFjNDBkXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMDg5NDFkNTctZWE2ZC00MDYzLThlYjItZTljZDY3NTcwNjA3XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNjYxYzExNzQtNjY5Zi00MTM3LWEyZDgtZDUwNmEwNTJhZDYzXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BYTYxZmRlMzItMzZkZi00OTQyLWJiZmQtZDk5MTliMTRjNzc2XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BOGQwZTQ0YzgtZjk5Mi00NTg1LTg0MmMtZmNjNGUwYjhjNWJhXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMWJlY2JiNTMtYTAwYy00NGFiLTkwYTEtM2VmNDc4MzM5YmJiXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMTk4NjU5NjQtZjQxOS00OGIwLThhM2MtYWU1OTc4Y2M4NGVmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMTQ2Y2UzMDYtNTcyZC00ZTY5LTliMWEtZjgzMGQ1NWQxMjdmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMDVlMTRhMjgtMjdmZi00NjJhLWExMmYtODExNWJkZGZjNjdhXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZjE3ZDI0MmItMDIyMC00NzU2LTk2OTQtZTUxYTlkMjlkNmY3XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNWQxYTMyZTktZDg5Yi00Y2YwLWI4YzQtMjkyYmYxNmFjYThmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMTg2NDg3ODg4NF5BMl5BanBnXkFtZTcwNzk3NTc3Nw@@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BOTI2NDRhZWUtZDQwOC00OTk1LTk3Y2QtNmFlZjczOTMyZjM5XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMzFjYmM0NTQtM2ZkNS00ODUwLWI2Y2UtNTJkYThjM2RmODQ2XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BM2VmYWEzM2UtODNjZi00YTk1LWEzZjEtNzY4OGU0YTdkNmJmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNjU3MmEyOTctZjAyNC00YzhlLTlkOTItYTIyMTdhOTFjYzVmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BM2ZlYTQ2YmUtZTNlNy00OGI0LWFmNjctN2MyNjYzNjAzNjliXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMTcyZGI2NWQtOTU3NS00NTEyLTliNDItNTQyNmFkMGZmZGQzXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNTIxY2M1YjMtNGQ5My00NTZiLTlhOGItNWIxNWY3YmQxNDhmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNWRjMTRhMzgtNzEwNy00OTM4LWFiZjUtYTU4MzkyNGYxMmZkXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMzFiNTViOTQtOTUxNi00ODczLWI0MTgtNDE1ZWU5YmIzMjY2XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BOGZjZWI1NTItOGUwZC00YWZkLWIxZWEtNzE2ZTIxODdjNmZmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNzNmM2E0OWItZWU2MC00M2I3LWEyZTQtYWIyYmZhOGEyOTY1XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZTY1ZjUwYzctY2E5My00MGRlLWI3N2MtZWRmYjlmNGY0MjcyXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BOWNjYWM3NWItOGE0ZS00MWRjLThiZWEtYjc4ZmNmMmU5ZTVmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZWY5NzQxOWQtZmFjYS00YmQ1LTk4NDktNDliMGZmYzM3ZmM1XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNDZmOTRkMTgtYzUwOC00NDlhLWJkNmUtOTk5ZjJhYWZlNmFjXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BOThjZGM1Y2QtYTZmOS00NGE3LTk0MjEtMWM2Y2QyM2VkMmE3XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZDQ1MDhmZWQtNjdhOS00MGE0LTkxMTItN2Q4NjIyYzUzZmRlXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BOGZjZWI1NTItOGUwZC00YWZkLWIxZWEtNzE2ZTIxODdjNmZmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMzFiNTViOTQtOTUxNi00ODczLWI0MTgtNDE1ZWU5YmIzMjY2XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMTAyMjQ3OTAxMzNeQTJeQWpwZ15BbWU4MDU0NzA1MzAx._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMDg5NDFkNTctZWE2ZC00MDYzLThlYjItZTljZDY3NTcwNjA3XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMWJlY2JiNTMtYTAwYy00NGFiLTkwYTEtM2VmNDc4MzM5YmJiXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZWY5NzQxOWQtZmFjYS00YmQ1LTk4NDktNDliMGZmYzM3ZmM1XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNTFmZWI4YmMtNmQ0ZC00ZGQwLTk1OWEtZjAyZmIzOGY0MGFiXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZTI1YTBiNmEtYWUxZi00YzFkLWIzNjMtMmZjMmY2NzM0ZWMzXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMWI1OGM4YjQtNmIxNi00YmE2LWJkNTAtY2Q0YjU4NTI5NWQyXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMDVlMTRhMjgtMjdmZi00NjJhLWExMmYtODExNWJkZGZjNjdhXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BM2VmYWEzM2UtODNjZi00YTk1LWEzZjEtNzY4OGU0YTdkNmJmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMTcxNDI2NDAzNl5BMl5BanBnXkFtZTgwODM3MTc2MjE@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNjQzNDI2NTU1Ml5BMl5BanBnXkFtZTgwNTAyMDQ5NjE@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZDk2YjNhYzEtYzg2ZC00OWEwLWJhYzgtMGUzMWVjNDFmYzI5XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMWI1OGM4YjQtNmIxNi00YmE2LWJkNTAtY2Q0YjU4NTI5NWQyXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMWNkYTBhZDctYjFmMi00Mjc3LTlkZGYtMzRiYzgxOGVhYmNmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMjlhYTk3ZGQtNjdlYi00NDQyLTgxZTEtMzk0OTU5OTRhNGZhXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNTcyNmJlZmQtNDUwYy00NDBjLTg1NGQtYTY2Y2UxMWM3NmI1XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNTFmZWI4YmMtNmQ0ZC00ZGQwLTk1OWEtZjAyZmIzOGY0MGFiXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BYjdlZTgzZDUtMmVjYy00M2EyLWFlNGMtNjVhYjM2ODNmZjEzXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZjExZjU5NmMtZDhkYi00YmIzLWFiMmYtZjM5NGZiYjc4MDM4XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZTI1YTBiNmEtYWUxZi00YzFkLWIzNjMtMmZjMmY2NzM0ZWMzXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNDA0ZjZjYTktZjg1MC00MDRiLWEzYjItMTQ1ZWFkOTUxNjc0XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZTUwODQ5N2QtMGM3Ny00YTk1LWJlZTctMTE5ZTAzNTMwOGQxXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZjE3ZDI0MmItMDIyMC00NzU2LTk2OTQtZTUxYTlkMjlkNmY3XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZDQ1MDhmZWQtNjdhOS00MGE0LTkxMTItN2Q4NjIyYzUzZmRlXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZmE0OWRiNzktY2MwMy00YzQ5LWFkMzctNjI1ZWQ1NTRiZGM3XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BY2ZkOGJiNzItOTk2MS00ZmMyLWI1NWQtN2ExZWRmZDk4NzRiXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://www.sonyclassics.com/assets/img/films/whiplash/poster/whiplash.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BN2JjOGQ1OGMtZmUwYS00YmQ2LTllNzQtZjU2YjY1NzM2NzJjXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BM2ZlYTQ2YmUtZTNlNy00OGI0LWFmNjctN2MyNjYzNjAzNjliXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+    </div>
+    </div>
+    <div class="status-group" id="movies-pending"><h3>Not done</h3>
+    <div class="shelf movies">
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMDkwNGRiNjYtZTQ4MC00MWFhLWI3MjYtNzk1MDY2ZTNiY2Q4XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNWQxYTMyZTktZDg5Yi00Y2YwLWI4YzQtMjkyYmYxNmFjYThmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMTg2NDg3ODg4NF5BMl5BanBnXkFtZTcwNzk3NTc3Nw@@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNTNlYTY0NDgtYjc2Ny00YjU2LWFkYTEtMThlODc5MDFjNDBkXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZTY1ZjUwYzctY2E5My00MGRlLWI3N2MtZWRmYjlmNGY0MjcyXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNDZmOTRkMTgtYzUwOC00NDlhLWJkNmUtOTk5ZjJhYWZlNmFjXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BOGQwZTQ0YzgtZjk5Mi00NTg1LTg0MmMtZmNjNGUwYjhjNWJhXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMTk4NjU5NjQtZjQxOS00OGIwLThhM2MtYWU1OTc4Y2M4NGVmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNTIxY2M1YjMtNGQ5My00NTZiLTlhOGItNWIxNWY3YmQxNDhmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BOTI2NDRhZWUtZDQwOC00OTk1LTk3Y2QtNmFlZjczOTMyZjM5XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BY2ZkOGJiNzItOTk2MS00ZmMyLWI1NWQtN2ExZWRmZDk4NzRiXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNjYxYzExNzQtNjY5Zi00MTM3LWEyZDgtZDUwNmEwNTJhZDYzXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMTQ2Y2UzMDYtNTcyZC00ZTY5LTliMWEtZjgzMGQ1NWQxMjdmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNWRjMTRhMzgtNzEwNy00OTM4LWFiZjUtYTU4MzkyNGYxMmZkXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNzNmM2E0OWItZWU2MC00M2I3LWEyZTQtYWIyYmZhOGEyOTY1XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNDA0ZjZjYTktZjg1MC00MDRiLWEzYjItMTQ1ZWFkOTUxNjc0XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BYTYxZmRlMzItMzZkZi00OTQyLWJiZmQtZDk5MTliMTRjNzc2XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMWNkYTBhZDctYjFmMi00Mjc3LTlkZGYtMzRiYzgxOGVhYmNmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMTcyZGI2NWQtOTU3NS00NTEyLTliNDItNTQyNmFkMGZmZGQzXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMjlhYTk3ZGQtNjdlYi00NDQyLTgxZTEtMzk0OTU5OTRhNGZhXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNjU3MmEyOTctZjAyNC00YzhlLTlkOTItYTIyMTdhOTFjYzVmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZDk2YjNhYzEtYzg2ZC00OWEwLWJhYzgtMGUzMWVjNDFmYzI5XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BYjdlZTgzZDUtMmVjYy00M2EyLWFlNGMtNjVhYjM2ODNmZjEzXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BOThjZGM1Y2QtYTZmOS00NGE3LTk0MjEtMWM2Y2QyM2VkMmE3XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZjExZjU5NmMtZDhkYi00YmIzLWFiMmYtZjM5NGZiYjc4MDM4XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMzFjYmM0NTQtM2ZkNS00ODUwLWI2Y2UtNTJkYThjM2RmODQ2XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://www.sonyclassics.com/assets/img/films/whiplash/poster/whiplash.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+    </div>
     </div>
   </section>
   <section id="series" aria-labelledby="series-title"><h2 id="series-title">TV Series</h2>
+    <div class="status-group" id="series-done"><h3>Done</h3>
     <div class="shelf series">
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZTdkNzM2MzgtYTMyNi00OWNhLWFlZDgtMTcyYmQ0MDNjZjk4XkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BYjIxZTMwZmUtOTUzYS00YmU2LWJhNDAtNzA2NDg0NDA0MjVkXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNGYxOGJkMjItZjVkZC00OGEzLWExNjktOTZmNGZhZmRlMTk2XkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BYTY4YTVkY2QtMjRmOS00YzliLWIxOWQtMTdkOTVkN2UzODNmXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMjA4MzU5NzQxNV5BMl5BanBnXkFtZTgwOTg3MDA5NzM@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNmI2ODMyNjctZTA1MS00ODNhLWI3ZjAtMmE4MDE4OWRjMWZlXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BN2I0NWE2Y2QtM2I3YS00MzRlLThlMjAtMDViNGMwNjRhZjVlXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMmM3ZDgwNmItYTc4Mi00MTk4LWEwMWMtNjliZGQ4NTlkZGMzXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BY2U0MzNhOGQtOWQ1OC00NDJmLThlMDMtN2RiZDUzMTliOGRhXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://image.tmdb.org/t/p/w342/AgaD7s1vgIf4Soi3flAKN6Bte6u.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BOGQ0NWU2OTUtODcyZS00ZGIwLWJkMzAtODFjY2JmYjMyOGQwXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BN2I0NWE2Y2QtM2I3YS00MzRlLThlMjAtMDViNGMwNjRhZjVlXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNmI2ODMyNjctZTA1MS00ODNhLWI3ZjAtMmE4MDE4OWRjMWZlXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMjA4MzU5NzQxNV5BMl5BanBnXkFtZTgwOTg3MDA5NzM@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNGYxOGJkMjItZjVkZC00OGEzLWExNjktOTZmNGZhZmRlMTk2XkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMmM3ZDgwNmItYTc4Mi00MTk4LWEwMWMtNjliZGQ4NTlkZGMzXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMmM2NDhmYjktNTIzZC00YjIwLWE1ZmUtNzM1MTNiMTU2NjdjXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BYTY4YTVkY2QtMjRmOS00YzliLWIxOWQtMTdkOTVkN2UzODNmXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BYjIxZTMwZmUtOTUzYS00YmU2LWJhNDAtNzA2NDg0NDA0MjVkXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BY2U0MzNhOGQtOWQ1OC00NDJmLThlMDMtN2RiZDUzMTliOGRhXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
     </div>
-  </section>
-  <section id="videos" aria-labelledby="videos-title"><h2 id="videos-title">Videos</h2>
-    <p class="empty">No thumbnails yet.</p>
+    </div>
+    <div class="status-group" id="series-pending"><h3>Not done</h3>
+    <div class="shelf series">
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMmM2NDhmYjktNTIzZC00YjIwLWE1ZmUtNzM1MTNiMTU2NjdjXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+      <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZTdkNzM2MzgtYTMyNi00OWNhLWFlZDgtMTcyYmQ0MDNjZjk4XkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+    </div>
+    </div>
   </section>
 </main>
 <footer class="wrap">Media Shelf</footer>
