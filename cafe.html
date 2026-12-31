@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf8f2">
+  <meta name="description" content="Explore the coffee, tea, iced drinks, and desserts at Teaberry Cafe.">
+  <title>Menu | Teaberry Cafe</title>
+  <script src="js/menu-i18n.js" defer></script>
+  <style>
+:root{color-scheme:light;--paper:#faf8f2;--card:#fffefa;--ink:#1e3d34;--muted:#606e65;--line:#dfdfd3;--green:#155742;--light:#e4eee3;--rust:#a64630;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button,a,summary{touch-action:manipulation;cursor:pointer}
+button{border:0;padding:0;background:none}
+button,a,summary{transition:background-color .15s,color .15s,border-color .15s}
+:focus-visible{outline:3px solid #c68d4b;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:500 1em/1.13 var(--serif);letter-spacing:-.035em}
+a{color:inherit;text-decoration:none}
+p{color:var(--muted)}
+.wrap{width:min(1250px,92%);margin:auto}
+.site-header{background:#fffef9;border-bottom:1px solid var(--line)}
+.bar,.brand,.language-switch,.header-links,.menu-info,.section-heading,.search,.share-button,.guide-nav-link{display:flex;align-items:center}
+.bar{min-height:80px;gap:24px;justify-content:space-between}
+.brand{gap:9px;font:700 32px/1 var(--serif);letter-spacing:-1.5px}
+.brand svg{width:40px;height:44px}
+.language-switch,.header-links{gap:6px}
+.language-switch button,.guide-nav-link,.share-button{font-size:14px;font-weight:600;line-height:1.4}
+.language-switch{direction:ltr}
+.language-switch button{color:var(--muted);min-height:42px;padding:7px 13px;border-radius:22px}
+.language-switch button[aria-pressed=true]{color:var(--green);background:var(--light)}
+.language-switch button:hover{color:var(--green)}
+.header-links{gap:24px}.guide-nav-link,.share-button{gap:8px;color:var(--green)}
+.share-button{border-radius:12px;background:var(--green);color:white;min-height:44px;padding:10px 18px}
+.share-button:hover{background:#0b4432}
+.guide-nav-link:hover{text-decoration:underline;text-underline-offset:4px}
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:38px;align-items:start;padding:38px 0 52px}
+h1{font-size:clamp(36px,3.55vw,54px);letter-spacing:-.04em}
+h2{font-size:clamp(24px,2.1vw,30px)}
+.hero-copy{font-size:16px;margin-top:8px}
+.search{gap:12px;background:var(--card);border-radius:13px;padding:0 16px;height:49px;border:1px solid #dadbd0;margin:23px 0 15px;color:var(--muted)}
+.search:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #15574217}
+.search input{border:0;background:none;outline:none;width:100%;padding:0;font-size:16px;color:var(--ink);min-width:0}
+.category-nav-inner{display:flex;gap:7px;flex-wrap:wrap}
+.category-nav a,.category-nav button{font-weight:500;font-size:13px;color:#344e43;border:1px solid var(--line);border-radius:22px;padding:7px 14px;background:var(--card);white-space:nowrap}
+.category-nav [aria-current=true],.category-nav [aria-current=true]:hover{background:var(--green);color:white;border-color:var(--green)}
+.category-nav a:hover,.category-nav button:hover{background:var(--light)}
+.menu-info{margin-top:20px;font-size:13px;color:var(--muted);gap:6px 14px;justify-content:space-between;flex-wrap:wrap}
+.menu-count{font-weight:600}.menu-reset{color:var(--rust);text-decoration:underline;text-underline-offset:3px;margin-inline-start:12px}
+.menu-section{padding-top:27px}
+.menu-section+.menu-section{padding-top:36px}
+.section-heading{gap:10px 16px;flex-wrap:wrap;margin:0 0 14px}
+.section-heading h2{order:-1}.section-number{font-weight:650;letter-spacing:.12em;font-size:10px;color:var(--rust)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.item{position:relative;min-width:0;min-height:142px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;transition:border-color .2s,box-shadow .2s}
+.item.has-icon{padding-inline-start:111px}
+.drink-icon{position:absolute;inset-inline-start:13px;top:21px;width:85px;height:85px;padding:5px;background:#f7f2e7;border-radius:50%}
+#iced .drink-icon{background:#eaf2ee}
+#light .drink-icon{background:#eef1df}
+#ice-cream .drink-icon{background:#f7eae5}
+.item:hover,.item:has(details[open]){border-color:#9aaea0;box-shadow:0 4px 14px #182a1910}
+.item h3{font-size:20px;font-weight:600;line-height:1.16;letter-spacing:-.025em}
+.ingredients,.method{font-size:14px;margin:6px 0 0}
+.item summary{display:inline-flex;align-items:center;list-style:none;gap:7px;font-size:13px;font-weight:600;color:var(--green);padding:11px 0 2px;max-width:100%}
+.item summary::-webkit-details-marker{display:none}
+.item summary:before{content:"+";display:inline-grid;place-items:center;font:500 19px/1 Arial;width:24px;height:24px;background:var(--light);border-radius:50%;flex:none}
+.item details[open] summary:before{content:"−";color:white;background:var(--green)}
+.method{border-top:1px solid var(--line);padding-top:10px;color:var(--ink)}
+.measurement-help,.share-menu{border:1px solid #d2dccf;background:#f0f3e9;border-radius:21px;overflow:hidden;padding:0 23px 22px}
+.trim{display:block;width:calc(100% + 46px);height:13px;margin:0 -23px 23px;background:var(--green)}
+.help-heading h2{font-size:29px;margin:5px 0 10px}
+.help-intro,.card-note,.measurement-note,.share-copy{font-size:13px;line-height:1.55}
+.measurement-card{border-top:1px solid #cdd9cb;margin-top:19px;padding-top:18px}
+.measurement-card h3{font-size:22px;margin-bottom:7px}
+.measurement-table{border-collapse:collapse;width:100%;margin-top:11px;font-size:13px;text-align:start;font-variant-numeric:tabular-nums}
+.measurement-table th,.measurement-table td{padding:7px 3px;border-bottom:1px solid #d6dfd1;text-align:start}
+.measurement-table th{font-weight:600}
+.measurement-table thead th{color:var(--muted);font-size:12px}
+.measurement-table tr>:last-child{text-align:end}
+.measurement-table .numeric{white-space:nowrap;direction:ltr;text-align:left}
+.measurement-table .numeric:last-child{text-align:right}
+.measurement-note{margin-top:18px}
+.share-menu{margin-top:20px;background:var(--card);padding-top:23px;text-align:center}
+.share-menu h2{font-size:26px}.share-copy{margin:8px 0}.share-link{color:var(--green);font-size:14px;text-decoration:underline;text-underline-offset:3px;direction:ltr;display:inline-block}
+.qr-link{display:block;margin:14px auto 0;width:168px;background:#fff;padding:8px;line-height:0;border-radius:12px}
+.site-footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between}
+.site-footer a{text-decoration:underline;text-underline-offset:3px}
+html[dir=rtl] body,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .brand,html[dir=rtl] .section-number{font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.6;letter-spacing:0}
+html[dir=rtl] .item h3{font-size:17px}
+html[dir=rtl] .measurement-table .numeric{text-align:right}
+html[dir=rtl] .measurement-table .numeric:last-child{text-align:left}
+@media(max-width:1160px){
+ main.wrap{gap:22px;grid-template-columns:minmax(0,1fr) 315px}
+ .item.has-icon{padding:16px;padding-inline-start:87px}
+ .drink-icon{inset-inline-start:10px;width:68px;height:68px}
+ .item h3{font-size:19px}
+ .language-switch button{padding:7px 11px}
+ .bar,.header-links{gap:14px}.brand{font-size:28px}
+ .category-nav a,.category-nav button{padding:7px 11px}
+ .measurement-help,.share-menu{padding-inline:17px}
+ .trim{width:calc(100% + 34px);margin-inline:-17px}
+}
+@media(min-width:821px) and (max-width:1000px){
+ .items{grid-template-columns:1fr}.item{min-height:125px}.item.has-icon{padding-inline-start:105px}.drink-icon{width:79px;height:79px}
+}
+@media(max-width:935px){
+ .bar{flex-wrap:wrap;gap:4px 16px;padding:13px 0 7px}
+ .language-switch{order:3;flex-basis:100%;justify-content:center}
+ .language-switch button{min-height:36px}
+ .brand svg{width:32px;height:36px}
+}
+@media(max-width:820px){
+ main.wrap{display:block;padding-top:24px}
+ .side{margin-top:32px}
+ .measurement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+ .category-nav-inner{flex-wrap:nowrap;overflow-x:auto;padding:3px 0 7px;scrollbar-width:thin}
+ .hero-copy{font-size:14px}.search{margin:17px 0 10px}
+ .menu-info{margin-top:10px}.items{gap:11px}
+}
+@media(max-width:640px){
+ .items,.measurement-grid{grid-template-columns:1fr}
+ .measurement-grid{gap:0}
+ .item{min-height:123px}.item.has-icon{padding:16px;padding-inline-start:105px}
+ .drink-icon{width:80px;height:80px;top:19px;inset-inline-start:12px}
+ .menu-section,.menu-section+.menu-section{padding-top:25px}
+ .item summary{padding-top:10px}.item summary:before{width:27px;height:27px}
+ .site-header .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 4px}
+ .header-links{display:contents}
+ .brand{font-size:26px;gap:5px}.brand svg{width:30px}
+ .share-button{min-height:38px;font-size:13px;padding:0 13px;justify-content:center;grid-column:2;grid-row:1}
+ .guide-nav-link{grid-column:2;grid-row:2;justify-self:center;font-size:13px}
+ .language-switch{grid-column:1;grid-row:2;justify-content:flex-start;gap:0}
+ .language-switch button{font-size:13px;padding-inline:10px}
+ .hero h1{font-size:36px}
+ .category-nav a,.category-nav button{padding:9px 14px}
+ .section-heading{gap:6px 11px}.section-number{font-size:10px}
+ .measurement-table{font-size:14px}
+}
+@media(max-width:385px){
+ .brand{font-size:23px}
+ .language-switch button{font-size:12px;padding-inline:7px}
+ .guide-nav-link svg{display:none}
+ .share-button{padding-inline:10px}
+ .item.has-icon{padding-inline-start:89px}.drink-icon{width:66px;height:66px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  .header-shortcuts{display:flex;align-items:center;gap:16px}.library-nav-link{color:var(--green);font-size:14px;font-weight:600;white-space:nowrap;padding:7px 12px;border:1px solid var(--line);border-radius:22px;background:var(--card)}.library-nav-link:hover{background:var(--light)}@media(max-width:640px){.header-shortcuts{grid-column:1/-1;grid-row:3;justify-content:center;gap:16px}.language-switch{grid-column:1/-1;justify-content:center}.library-nav-link{font-size:13px;padding:6px 10px}} @media(max-width:935px){.header-shortcuts{gap:8px}}@media(max-width:640px){.header-shortcuts{flex-wrap:wrap;gap:8px;justify-content:center}} </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Teaberry Cafe, back to top">
+        <svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true">
+          <path d="M19 16Q20 1 37 4Q36 15 19 16" fill="#315e43"/>
+          <path d="M21 15Q11 0 1 10Q9 20 21 15" fill="#708a4e"/>
+          <path d="M12 24Q19 21 21 11Q20 17 30 23" stroke="#294e33" stroke-width="2.4" fill="none"/>
+          <circle cx="13" cy="29" r="11.5" fill="#ae3e31"/><circle cx="28" cy="26" r="10.6" fill="#c1513f" stroke="#fffef9" stroke-width="1.5"/>
+          <path d="M7 27q1-4 5-4m11 1q1-4 5-4" fill="none" stroke="#ffe9c8" stroke-linecap="round" stroke-width="2.3"/>
+        </svg>
+        <span class="brand-name">Teaberry Cafe</span>
+      </a>
+      <div class="language-switch" role="group" aria-label="Language / Langue / زبان">
+        <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-language="fr" lang="fr" aria-pressed="false">Français</button>
+        <button type="button" data-language="fa" lang="fa" aria-pressed="false">فارسی</button>
+      </div>
+      <div class="header-links">
+        <span class="header-shortcuts"><a class="guide-nav-link" href="#measurements">Brew guide</a><a class="library-nav-link" href="/library/">Ganjineh</a><a class="library-nav-link" href="/meals/">Sofreh</a></span>
+        <a class="share-button" href="#share">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>
+          <span id="share-label">Share menu</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="catalog">
+      <div class="hero"><p class="eyebrow" hidden>Teaberry Cafe</p><h1>Our menu</h1><p class="hero-copy">Coffee, tea, iced drinks, and something sweet.</p></div>
+      <label class="search" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg>
+        <input id="menu-search" type="search" dir="auto" placeholder="Search drinks or ingredients" aria-label="Search drinks or ingredients" autocomplete="off">
+      </label>
+      <nav class="category-nav" aria-label="Menu categories"><div class="category-nav-inner">
+        <button type="button" data-view="all" hidden>All</button>
+        <button type="button" data-view="coffee" hidden>All coffees</button>
+        <a href="#classic">Classic coffees</a>
+        <a href="#milk">Milk-based coffees</a>
+        <a href="#iced">Iced drinks</a>
+        <a href="#specialty">Specialty &amp; flavored drinks</a>
+        <a href="#light">Tea &amp; milk</a>
+        <a href="#ice-cream">Coffee &amp; ice cream</a>
+      </div></nav>
+      <div class="menu-info">
+        <div><span role="status" class="menu-count"></span><button class="menu-reset" type="button" hidden>Clear filters</button></div>
+        <p class="recipe-note">Sample recipes for one serving. Adjust sweetness to taste.</p>
+      </div>
+    <section class="menu-section" id="classic" aria-labelledby="classic-title">
+      <div class="section-heading"><span class="section-number">01 / COFFEE</span><h2 id="classic-title">Classic coffees</h2></div>
+      <div class="items">
+        <article class="item" data-coffee="yes"><h3>Ristretto Espresso</h3><p class="ingredients">18g ground coffee, 18–27g espresso</p><details><summary>How to make it</summary><p class="method">Pull a short espresso shot from 18g of finely ground coffee. Stop at 18–27g in the cup.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Double Espresso</h3><p class="ingredients">18g ground coffee, 36g espresso</p><details><summary>How to make it</summary><p class="method">Pull a double shot from 18g of finely ground coffee. Aim for about 36g in the cup.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Lungo Espresso</h3><p class="ingredients">18g ground coffee, 54g espresso</p><details><summary>How to make it</summary><p class="method">Pull a longer espresso shot from 18g of ground coffee. Stop at about 54g in the cup.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Americano</h3><p class="ingredients">1 espresso, 120ml hot water</p><details><summary>How to make it</summary><p class="method">Pour hot water into a cup, then add the espresso.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Café au Lait</h3><p class="ingredients">120ml brewed coffee, 120ml steamed milk</p><details><summary>How to make it</summary><p class="method">Brew the coffee. Add an equal amount of hot, lightly steamed milk.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Black Coffee</h3><p class="ingredients">15g ground coffee, 240ml hot water</p><details><summary>How to make it</summary><p class="method">Brew with a filter or press, then serve without milk.</p></details></article>
+      </div>
+    </section>
+    <section class="menu-section" id="milk" aria-labelledby="milk-title">
+      <div class="section-heading"><span class="section-number">02 / COFFEE</span><h2 id="milk-title">Milk-based coffees</h2></div>
+      <div class="items">
+        <article class="item" data-coffee="yes"><h3>Cappuccino</h3><p class="ingredients">1 espresso, 120ml milk</p><details><summary>How to make it</summary><p class="method">Pull the espresso. Steam the milk with a thick layer of foam and pour over the shot.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Latte</h3><p class="ingredients">1 espresso, 180ml milk</p><details><summary>How to make it</summary><p class="method">Pull the espresso. Steam the milk with a thin layer of foam and pour it in.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Flat White</h3><p class="ingredients">1 double espresso, 120ml milk</p><details><summary>How to make it</summary><p class="method">Pull the double espresso. Steam the milk to fine microfoam and pour gently.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Macchiato</h3><p class="ingredients">1 espresso, 1–2 tbsp milk foam</p><details><summary>How to make it</summary><p class="method">Pull the espresso and spoon a small amount of milk foam on top.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Cortado</h3><p class="ingredients">1 double espresso, equal volume of warm milk</p><details><summary>How to make it</summary><p class="method">Pull the double espresso and add roughly the same volume of lightly steamed milk.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Mocha</h3><p class="ingredients">1 espresso, 1 tbsp chocolate syrup, 150ml milk</p><details><summary>How to make it</summary><p class="method">Mix chocolate syrup with espresso. Add steamed milk and stir.</p></details></article>
+      </div>
+    </section>
+    <section class="menu-section" id="iced" aria-labelledby="iced-title">
+      <div class="section-heading"><span class="section-number">03 / COLD DRINKS</span><h2 id="iced-title">Iced drinks</h2></div>
+      <div class="items">
+        <article class="item" data-coffee="yes"><h3>Iced Coffee</h3><p class="ingredients">180ml strong brewed coffee, ice</p><details><summary>How to make it</summary><p class="method">Let the coffee cool, then pour it over a glass full of ice.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Iced Latte</h3><p class="ingredients">1 espresso, 180ml cold milk, ice</p><details><summary>How to make it</summary><p class="method">Fill a glass with ice and milk. Pour the cooled espresso over it.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Iced Mocha</h3><p class="ingredients">1 espresso, 1 tbsp chocolate syrup, 150ml milk, ice</p><details><summary>How to make it</summary><p class="method">Mix espresso with chocolate. Add cold milk and pour over ice.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Iced Cappuccino</h3><p class="ingredients">1 espresso, 120ml milk, ice</p><details><summary>How to make it</summary><p class="method">Pour cooled espresso over ice, add cold milk, then top with cold milk foam.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Cold Brew</h3><p class="ingredients">60g coarse coffee, 600ml cold water</p><details><summary>How to make it</summary><p class="method">Steep coffee in water in the fridge for 12–16 hours. Strain and serve over ice.</p></details></article>
+      </div>
+    </section>
+    <section class="menu-section" id="specialty" aria-labelledby="specialty-title">
+      <div class="section-heading"><span class="section-number">04 / FAVORITES</span><h2 id="specialty-title">Specialty &amp; flavored drinks</h2></div>
+      <div class="items">
+        <article class="item" data-coffee="no"><h3>Hot Chocolate</h3><p class="ingredients">200ml milk, 2 tbsp chocolate syrup</p><details><summary>How to make it</summary><p class="method">Heat the milk without boiling. Whisk in chocolate syrup until smooth.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>White Chocolate Mocha</h3><p class="ingredients">1 espresso, 25g white chocolate, 150ml milk</p><details><summary>How to make it</summary><p class="method">Melt white chocolate into hot espresso. Add steamed milk and stir.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Caramel Latte</h3><p class="ingredients">1 espresso, 1 tbsp caramel sauce, 180ml milk</p><details><summary>How to make it</summary><p class="method">Stir caramel into espresso. Pour in steamed milk.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Vanilla Latte</h3><p class="ingredients">1 espresso, 1 tsp vanilla syrup, 180ml milk</p><details><summary>How to make it</summary><p class="method">Stir vanilla syrup into espresso. Add steamed milk.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Hazelnut Mocha</h3><p class="ingredients">1 espresso, 1 tbsp hazelnut syrup, 1 tsp cocoa, 150ml milk</p><details><summary>How to make it</summary><p class="method">Mix espresso, hazelnut syrup and cocoa. Add steamed milk and stir.</p></details></article>
+        <article class="item" data-coffee="no"><h3>Matcha Latte</h3><p class="ingredients">2g matcha, 30ml warm water, 180ml milk</p><details><summary>How to make it</summary><p class="method">Whisk matcha with warm water until smooth. Add hot or cold milk.</p></details></article>
+      </div>
+    </section>
+    <section class="menu-section" id="light" aria-labelledby="light-title">
+      <div class="section-heading"><span class="section-number">05 / TEA &amp; MORE</span><h2 id="light-title">Tea &amp; milk</h2></div>
+      <div class="items">
+        <article class="item" data-coffee="no"><h3>Teaberry Tea</h3><p class="ingredients">Tea blend, 240ml hot water</p><details><summary>How to make it</summary><p class="method">Steep the tea blend in hot water according to its package directions, then strain.</p></details></article>
+        <article class="item" data-coffee="no"><h3>Herbal Tea</h3><p class="ingredients">1 herbal tea bag or 2g dried herbs, 240ml hot water</p><details><summary>How to make it</summary><p class="method">Steep in hot water for 5–7 minutes, then remove the bag or strain.</p></details></article>
+        <article class="item" data-coffee="no"><h3>Steamed Milk</h3><p class="ingredients">200ml milk</p><details><summary>How to make it</summary><p class="method">Heat and steam the milk until hot and silky. Serve right away.</p></details></article>
+        <article class="item" data-coffee="no"><h3>Frothy Milk</h3><p class="ingredients">200ml milk</p><details><summary>How to make it</summary><p class="method">Warm the milk, then froth it with a wand or handheld frother.</p></details></article>
+      </div>
+    </section>
+    <section class="menu-section" id="ice-cream" aria-labelledby="ice-cream-title">
+      <div class="section-heading"><span class="section-number">06 / DESSERT</span><h2 id="ice-cream-title">Coffee &amp; ice cream</h2></div>
+      <div class="items">
+        <article class="item" data-coffee="yes"><h3>Affogato</h3><p class="ingredients">1 scoop vanilla ice cream, 1 espresso</p><details><summary>How to make it</summary><p class="method">Place ice cream in a chilled cup and pour hot espresso over it.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Iced Coffee Float</h3><p class="ingredients">200ml iced coffee, 1 scoop vanilla ice cream</p><details><summary>How to make it</summary><p class="method">Pour iced coffee into a tall glass and add the ice cream.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Mocha Affogato</h3><p class="ingredients">1 scoop chocolate ice cream, 1 espresso</p><details><summary>How to make it</summary><p class="method">Place chocolate ice cream in a cup and pour hot espresso over it.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Espresso Milkshake</h3><p class="ingredients">1 espresso, 2 scoops vanilla ice cream, 100ml milk</p><details><summary>How to make it</summary><p class="method">Cool the espresso, then blend it with ice cream and milk until smooth.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Caramel Coffee Sundae</h3><p class="ingredients">2 scoops vanilla ice cream, 1 espresso, 1 tbsp caramel</p><details><summary>How to make it</summary><p class="method">Scoop ice cream into a bowl. Add espresso and drizzle with caramel.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Nutella Affogato</h3><p class="ingredients">1 scoop vanilla ice cream, 1 espresso, 1 tsp Nutella</p><details><summary>How to make it</summary><p class="method">Add ice cream to a cup. Spoon on Nutella and pour espresso over it.</p></details></article>
+        <article class="item" data-coffee="yes"><h3>Cold Brew Float</h3><p class="ingredients">200ml cold brew, 1 scoop vanilla ice cream</p><details><summary>How to make it</summary><p class="method">Pour cold brew into a chilled glass and float the ice cream on top.</p></details></article>
+      </div>
+    </section>
+    </div>
+    <div class="side">
+    <section class="measurement-help" id="measurements" aria-labelledby="measurements-title">
+      <svg class="trim" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="motif" width="32" height="14" patternUnits="userSpaceOnUse"><path d="M0 7 7 0 16 7 25 0 32 7 25 14 16 7 7 14Z" stroke="#90b69a" fill="none"/><path d="M3 7 7 3 11 7 7 11Z" fill="#edc379"/><circle cx="25" cy="7" r="2.6" fill="#f8f2dd"/></pattern></defs><rect width="100%" height="14" fill="url(#motif)"/></svg>
+      <div class="help-heading">
+        <span class="section-number">HELP / MEASUREMENTS</span>
+        <h2 id="measurements-title">Brew volumes at a glance</h2>
+        <p class="help-intro">These are approximate cup volumes and machine preset espresso outputs from the supplied guide.</p>
+      </div>
+      <div class="measurement-grid">
+        <div class="measurement-card">
+          <h3 class="coffee-table-title">Coffee sizes</h3>
+          <p class="card-note coffee-table-note">The same sizes apply to Classic / Rich and Over Ice / Cold Brew. Fill the cup with ice before brewing over ice.</p>
+          <div class="table-scroll"><table class="measurement-table">
+            <thead><tr><th scope="col" class="size-label">Cup size</th><th scope="col" class="volume-label">Approx. volume</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="numeric">6 oz</th><td class="numeric">177 ml</td></tr>
+              <tr><th scope="row" class="numeric">8 oz</th><td class="numeric">237 ml</td></tr>
+              <tr><th scope="row" class="numeric">10 oz</th><td class="numeric">296 ml</td></tr>
+              <tr><th scope="row" class="numeric">12 oz</th><td class="numeric">355 ml</td></tr>
+              <tr><th scope="row" class="numeric">14 oz</th><td class="numeric">414 ml</td></tr>
+              <tr><th scope="row" class="numeric">16 oz</th><td class="numeric">473 ml</td></tr>
+              <tr><th scope="row" class="numeric">18 oz</th><td class="numeric">532 ml</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="measurement-card">
+          <h3 class="espresso-table-title">Espresso presets</h3>
+          <p class="card-note espresso-table-note">Ground coffee dose and approximate output volume.</p>
+          <div class="table-scroll"><table class="measurement-table">
+            <thead><tr><th scope="col" class="preset-label">Preset</th><th scope="col" class="dose-label">Dose</th><th scope="col" class="output-label">Output</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="preset-name">Single espresso</th><td class="numeric">9 g</td><td class="numeric">0.8 oz / 24 ml</td></tr>
+              <tr><th scope="row" class="preset-name">Double espresso</th><td class="numeric">18 g</td><td class="numeric">1.6 oz / 47 ml</td></tr>
+              <tr><th scope="row" class="preset-name">Double cold-pressed</th><td class="numeric">18 g</td><td class="numeric">1.6 oz / 47 ml</td></tr>
+              <tr><th scope="row" class="preset-name">Quad espresso</th><td class="numeric">40 g</td><td class="numeric">3.5 oz / 104 ml</td></tr>
+              <tr><th scope="row" class="preset-name">Quad cold-pressed</th><td class="numeric">40 g</td><td class="numeric">3.5 oz / 104 ml</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+      <p class="measurement-note">Preset volumes are machine settings. The recipes above give espresso yield by weight, which is a different measure. Adjust output for your coffee and taste.</p>
+    </section>
+    <aside id="share" class="share-menu" aria-labelledby="share-title">
+      <div>
+        <h2 id="share-title">Share this menu</h2>
+        <p class="share-copy">Scan the code to open this menu on another device.</p>
+        <a class="share-link" href="https://skazemii.github.io/cafe.html">skazemii.github.io/cafe.html</a>
+      </div>
+      <a class="qr-link" href="https://skazemii.github.io/cafe.html" aria-label="Open the Teaberry Cafe menu"><img src="images/menu-qr.svg" width="152" height="152" alt="QR code for the Teaberry Cafe menu"></a>
+    </aside>
+    </div>
+  </main>
+  <footer class="site-footer wrap"><p>Teaberry Cafe</p><a class="back-top" href="#top">Back to top</a></footer>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Compact drawings of the cup styles. Layer heights are decorative.
+  function drinkIcon(index) {
+    const styles = [
+      ['shot','dark'], ['shot','dark'], ['shot','dark'], ['mug','black'], ['mug','milk'], ['mug','black'],
+      ['cup','foam'], ['glass','milk'], ['cup','milk'], ['shot','foam'], ['glass','short'], ['glass','mocha'],
+      ['tall','ice'], ['tall','icedmilk'], ['tall','icedmocha'], ['tall','icedfoam'], ['tall','ice'],
+      ['mug','cocoa'], ['glass','white'], ['glass','caramel'], ['glass','vanilla'], ['glass','mocha'],
+      ['glass','matcha'], ['mug','tea'], ['mug','herbal'], ['mug','white'], ['cup','white'],
+      ['bowl','dessert'], ['tall','float'], ['bowl','chocolate'], ['tall','milkshake'], ['bowl','sundae'], ['bowl','chocolate'], ['tall','float']
+    ];
+    const [kind,flavor] = styles[index] || ['cup','black'];
+    const tall = kind==='tall', ice=flavor.startsWith('ice'), dessert=index>=27;
+    const [x,y,b,r] = {shot:[15,26,48,6],glass:[14,14,51,6],mug:[10,18,50,8],cup:[7,24,48,15],tall:[15,8,54,5],bowl:[7,26,49,19]}[kind];
+    const width = kind==='mug'?36:kind==='cup'?42:64-2*x, mid=x+width/2;
+    const liquid = {dark:'#5c311e',black:'#563223',milk:'#cc9460',short:'#9b633d',foam:'#aa6b40',mocha:'#875335',icedmilk:'#e4b883',ice:'#895031',icedmocha:'#a96e46',icedfoam:'#b07d50',cocoa:'#824630',white:'#f8e8cb',caramel:'#dca05b',vanilla:'#e6c18a',matcha:'#97ae6c',tea:'#b76536',herbal:'#d59743',dessert:'#7a4b31',float:'#74462d',chocolate:'#5b3425',milkshake:'#bd9067',sundae:'#a96e43'}[flavor];
+    const clip = 'drink-shape-'+index, stroke='#543e31';
+    const cup = tall||kind==='glass'?'M'+x+' '+y+'h'+width+'l-4 '+(b-y-3)+'q0 3-3 3H'+(x+7)+'q-3 0-3-3Z':'M'+x+' '+y+'h'+width+'v'+(b-y-r)+'q0 '+r+' -'+r+' '+r+'h-'+(width-2*r)+'q-'+r+' 0 -'+r+' -'+r+'Z';
+    const top=y+(index===0?10:index===1?6:2);
+    const bits=['<svg class="drink-icon" aria-hidden="true" viewBox="0 0 64 64"><defs><clipPath id="'+clip+'"><path d="'+cup+'"/></clipPath></defs><ellipse cx="32" cy="55" rx="24" ry="3" fill="#3c2822" opacity=".1"/>'];
+    if(['cup','mug','shot'].includes(kind))bits.push('<path d="M'+(x+width-1)+' '+(y+4)+'q13-3 10 6t-12 8" fill="none" stroke="'+stroke+'" stroke-width="2.5"/><path d="M8 51h45q-4 4-10 4H18q-7 0-10-4Z" fill="#ede0c6" stroke="'+stroke+'" stroke-width="1.4"/>');
+    if(!ice&&!dessert) bits.push('<path d="M'+(mid-5)+' '+(y-4)+'c4-5-5-5 0-10m8 8q-3-3 0-6" fill="none" stroke="#997960" stroke-width="1.6" stroke-linecap="round"/>');
+    bits.push('<g clip-path="url(#'+clip+')"><path d="'+cup+'" fill="#fff9ee"/><rect x="4" y="'+top+'" width="56" height="46" fill="'+liquid+'"/>');
+    if(flavor==='dark'||flavor==='black')bits.push('<rect x="4" y="'+top+'" width="56" height="3" fill="#cd9150"/>');
+    if(!['dark','black','tea','herbal','ice'].includes(flavor)&&!dessert)bits.push('<path d="M5 '+(top+(flavor.includes('foam')?10:6))+'q12 3 24 0t30 0V2H5Z" fill="#fff6e1"/><path d="M5 '+(b-8)+'q14-7 26-1t26-2v16H5Z" fill="#532916" opacity=".18"/>');
+    if(ice)bits.push('<g fill="#fffaf0" fill-opacity=".46" stroke="#fff7eb"><rect x="20" y="15" width="10" height="10" rx="2" transform="rotate(-14 25 20)"/><rect x="34" y="13" width="10" height="11" rx="2" transform="rotate(18 39 18)"/><rect x="28" y="28" width="11" height="10" rx="2" transform="rotate(25 33 33)"/></g>');
+    bits.push('<path d="M'+(x+5)+' '+(y+5)+'l2 '+((b-y)*.46)+'" stroke="white" stroke-linecap="round" stroke-width="2.6" opacity=".5"/></g><path d="'+cup+'" fill="none" stroke="'+stroke+'" stroke-width="1.7" stroke-linejoin="round"/>');
+    if(dessert) bits.push('<path d="M18 '+(y+5)+'a14 14 0 0 1 28 0q-7 4-15 1t-13-1Z" fill="'+(flavor==='chocolate'?'#ab7050':'#ffe9c2')+'" stroke="'+stroke+'" stroke-width="1.5"/><path d="M23 '+(y-2)+'l9 4-3-6 11 5" fill="none" stroke="#a45c25" stroke-width="2.5" stroke-linecap="round"/>');
+    if(flavor==='tea'||flavor==='herbal') bits.push('<path d="M30 20Q40 11 42 33" fill="none" stroke="#fff4dc"/><rect x="38" y="28" width="9" height="10" rx="1" fill="#628467" stroke="#354a37"/>');
+    return bits.join('')+'</svg>';
+  }
+  const strings = {
+    en:{all:'All', coffee:'All coffees', share:'Share menu', search:'Search drinks or ingredients', reset:'Clear filters', top:'Back to top', count:['item','items'], labels:['Classics','With milk','Iced','Specialty','Tea & milk','Ice cream']},
+    fr:{all:'Tout', coffee:'Tous les cafés', share:'Partager', search:'Rechercher une boisson ou un ingrédient', reset:'Effacer les filtres', top:'Haut de page', count:['article','articles'], labels:['Classiques','Au lait','Glacés','Spécialités','Thé et lait','Crème glacée']},
+    fa:{all:'همه', coffee:'همهٔ قهوه‌ها', share:'اشتراک منو', search:'جستجوی نوشیدنی یا مواد اولیه', reset:'پاک کردن فیلترها', top:'بازگشت به بالا', count:['مورد','مورد'], labels:['کلاسیک','با شیر','سرد','ویژه','چای و شیر','بستنی']}
+  };
+  const select = selector => document.querySelector(selector);
+  const groupLinks = Array.from(document.querySelectorAll('.category-nav a'));
+  const choices = Array.from(document.querySelectorAll('.category-nav [data-view], .category-nav a'));
+  const groups = Array.from(document.querySelectorAll('.menu-section'));
+  const entries = Array.from(document.querySelectorAll('.menu-section .item'));
+  const search = select('#menu-search');
+  const reset = select('.menu-reset');
+  const normalize = text => text.toLowerCase().normalize('NFKD').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\s\u0300-\u036f\u0640\u064b-\u065f\u200c'’–-]/g,'');
+  const language = () => strings[document.documentElement.lang] || strings.en;
+  let active = 'all';
+  const terms = entries.map((node,index) => {
+    const words = [node.querySelector('h3').textContent,node.querySelector('.ingredients').textContent];
+    if (typeof menuCopy !== 'undefined') {
+      Object.values(menuCopy).forEach(pack => { if (pack.items[index]) words.push(...pack.items[index].slice(0,2)); });
+    }
+    node.insertAdjacentHTML('afterbegin',drinkIcon(index));
+    node.classList.add('has-icon');
+    return normalize(words.join(' '));
+  });
+  function applyFilters() {
+    const query = normalize(search.value);
+    let count = 0;
+    entries.forEach((node,index) => {
+      const show = active === 'all' || (active === 'coffee' ? node.dataset.coffee === 'yes' : node.closest('.menu-section').id === active);
+      node.hidden = !show || !terms[index].includes(query);
+      if (!node.hidden) count++;
+    });
+    groups.forEach(group => { group.hidden = !group.querySelector('.item:not([hidden])'); });
+    choices.forEach(button => {
+      const on = (button.dataset.view || button.hash.slice(1)) === active;
+      if (on) button.setAttribute('aria-current','true');
+      else button.removeAttribute('aria-current');
+    });
+    const text = language();
+    select('.menu-count').textContent = count.toLocaleString(document.documentElement.lang)+' '+text.count[count===1?0:1];
+    reset.hidden = !query && active==='all';
+  }
+  function localize() {
+    const text = language();
+    search.placeholder = text.search;
+    search.setAttribute('aria-label',text.search);
+    reset.textContent = text.reset;
+    select('#share-label').textContent = text.share;
+    select('.back-top').textContent = text.top;
+    select('[data-view="all"]').textContent = text.all;
+    select('[data-view="coffee"]').textContent = text.coffee;
+    groupLinks.forEach((link,i) => {link.textContent = text.labels[i];});
+    applyFilters();
+  }
+  function clearCategoryHash() {
+    if(groups.some(group=>location.hash==='#'+group.id)) history.replaceState(null,'',location.pathname+location.search);
+  }
+  choices.forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', event => {
+      if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+      event.preventDefault();
+      active = button.dataset.view || button.hash.slice(1);
+      clearCategoryHash();
+      applyFilters();
+    });
+  });
+  reset.addEventListener('click',()=>{
+    search.value=''; active='all'; clearCategoryHash(); applyFilters();
+    select('.category-nav-inner').scrollLeft=0;
+    search.focus({preventScroll:true});
+  });
+  search.addEventListener('input',applyFilters);
+  document.querySelectorAll('[data-language]').forEach(button => button.addEventListener('click',localize));
+  window.addEventListener('hashchange',()=>{
+    const target = groups.find(group=>location.hash==='#'+group.id);
+    if (target) {
+      active='all';search.value='';applyFilters();target.scrollIntoView();
+    }
+  });
+  select('.search').hidden=false;
+  localize();
+});
+  </script>
+</body>
+</html>
