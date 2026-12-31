@@ -13,6 +13,30 @@ aside{position:sticky;top:15px}.panel{border:1px solid #d2dccf;background:#f0f3e
 @media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 300px;gap:20px}.cardmain{padding:14px}.inside{padding:15px}}
 @media(max-width:760px){.layout{display:flex;flex-direction:column;gap:24px;padding-top:25px}.layout>section,aside{width:100%}aside{position:static;order:-1}.inventory{max-height:260px}.inside{padding:16px}.cards{gap:9px}.card{min-height:220px}.card h3{font-size:21px}.cardfoot{padding:9px}.statrow{margin:16px 0}.inventory-panel:not([open]) .inventory-content{display:none}}
 @media(max-width:420px){.cards{grid-template-columns:1fr}.card{min-height:0}.stat{padding:9px}.stat small{font-size:11px}.result select{font-size:12px}.step{flex-shrink:0}}
+
+/* Align the cocktail list with Sofreh's compact, illustrated catalog. */
+.layout{grid-template-columns:minmax(0,1fr) 352px;gap:38px;padding:38px 0 52px}
+h1{font-size:clamp(36px,3.55vw,54px);letter-spacing:-1.9px}h2{font-size:30px;letter-spacing:-1px}
+.search{height:49px;color:var(--muted);padding:0 16px}.search svg{flex:none}
+.cards{gap:13px}.card{min-height:0;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:#9aaea0;box-shadow:0 4px 14px #182a1910}.card.picked{border-color:#63947d;background:#f4f9f1}
+.cardmain{display:flex;align-items:center;gap:10px;min-height:142px;padding:14px 13px 12px 8px}
+.drink-art{width:clamp(82px,7.9vw,112px);height:auto;aspect-ratio:1;object-fit:contain;display:block;flex:none}
+.drink-text{flex:1;min-width:0}.cardtop{gap:3px;align-items:center}.category{font-size:11px;font-weight:500;line-height:1.3}
+.card h3{font-size:20px;line-height:1.16;letter-spacing:-.45px;margin:4px 0 5px}
+.drink-title{display:block;font:600 20px/1.16 var(--serif);letter-spacing:-.45px;text-align:left;padding:0;overflow-wrap:anywhere}
+.drink-title:hover{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.star{font-size:22px;flex:none;padding:0 2px}.ingredients{font-size:12px;line-height:1.45;min-height:0;margin-top:4px;overflow-wrap:anywhere}
+.meter{margin:9px 0 4px}.match{font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.cardfoot{padding:9px 12px;gap:7px}.cardfoot button{font-size:12px;min-height:34px;padding:7px 8px;line-height:1.35;white-space:normal}
+.inside{padding:24px}.panel{border-radius:21px}.trim{height:13px}
+#planBadge{background:var(--light);color:var(--green);padding:2px 7px;font-size:12px;border-radius:15px}
+.recipe-heading{align-items:center;gap:13px}.recipe-heading .drink-art{width:94px}.recipe-heading-text{flex:1;min-width:0}.recipe-heading h2{font-size:27px;overflow-wrap:anywhere}.recipe-heading .close{flex:none}
+@media(max-width:1150px){.layout{grid-template-columns:minmax(0,1fr) 315px;gap:22px}.inside{padding:18px}.cardmain{padding:11px 9px 11px 5px;gap:6px}.drink-art{width:79px}.card h3,.drink-title{font-size:18px}.cards{gap:10px}}
+@media(min-width:761px) and (max-width:950px){.cards{grid-template-columns:1fr}.drink-art{width:96px}.cardmain{min-height:125px}}
+@media(max-width:760px){.layout{gap:24px;padding:25px 0 40px}.inside{padding:16px}.cardmain{padding:12px 10px 12px 6px}.card{min-height:0}.drink-art{width:92px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.cardmain{min-height:128px;padding:12px;gap:10px}.drink-art{width:102px}.card h3,.drink-title{font-size:20px}}
+
 </style>
 </head>
 <body>
@@ -28,7 +52,7 @@ aside{position:sticky;top:15px}.panel{border:1px solid #d2dccf;background:#f0f3e
 <section id="catalog">
 <div class="intro"><h1 id="heading">Find your next cocktail</h1><p id="lead">Select the ingredients in your home bar to see what you can make.</p></div>
 <div class="statrow" id="stats"><button data-match="all" class="stat active"><strong id="allCount">36</strong><small>All recipes</small></button><button data-match="ready" class="stat"><strong id="readyCount">0</strong><small>Make now</small></button><button data-match="almost" class="stat"><strong id="almostCount">0</strong><small>Missing 1–2</small></button></div>
-<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search cocktails or ingredients" aria-label="Search cocktails or ingredients"></label>
+<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input id="search" type="search" placeholder="Search cocktails or ingredients" aria-label="Search cocktails or ingredients"></label>
 <div class="filters" id="filters" aria-label="Base spirit"></div>
 <div class="row result"><span id="found" role="status"></span><select id="sort" aria-label="Sort recipes"><option value="match">Best match</option><option value="name">Name A–Z</option><option value="fewest">Fewest ingredients</option></select></div>
 <div class="cards" id="cards"></div></section>
@@ -60,17 +84,90 @@ function toast(s){$('notice').textContent=s;clearTimeout(timer);timer=setTimeout
 function changeView(next){view=next;match='all';base='All';query='';$('search').value='';render();window.scrollTo({top:0,behavior:'smooth'})}
 function changeMatch(next){if(view!=='favorites')view='recipes';match=next;base='All';query='';$('search').value='';render()}
 function renderInventory(){const q=$('ingredientSearch').value.trim().toLowerCase();const opened=new Set([...$('inventory').querySelectorAll('details[open]')].map(x=>x.dataset.group));const first=!$('inventory').children.length;$('inventory').innerHTML=Object.entries(groups).map(([group,items],i)=>{const found=items.filter(x=>x.toLowerCase().includes(q));if(!found.length)return '';return '<details data-group="'+escapeHTML(group)+'" '+(q||opened.has(group)||(first&&i===0)?'open':'')+'><summary>'+escapeHTML(group)+' <small>'+items.filter(x=>bar.has(x)).length+'/'+items.length+'</small></summary>'+found.map(name=>'<label class="check"><input type="checkbox" data-ingredient="'+escapeHTML(name)+'" '+(bar.has(name)?'checked':'')+'><span>'+escapeHTML(name)+'</span></label>').join('')+'</details>'}).join('')||'<p class="note">No matching ingredients.</p>';$('barCount').textContent=bar.size+' of '+allIngredients.length+' ingredients available.'}
+
+/* Original illustrated drink thumbnails, rendered locally like Sofreh's dish art. */
+const drinkPalette=[
+['#f7f4c4','#c2cf7b','lime',0],['#fbd8ca','#dc917c','grapefruit',1],['#ffc74b','#e34536','orange',1],
+['#f7f2bd','#d6d79b','lime',0],['#f0f5cf','#b4c885','mint',1],['#a9623f','#4f281c','lime',1],
+['#fff1bf','#dcca91','pineapple',0],['#eec57b','#a05c29','lime',1],['#f7b96a','#cb753b','mint',1],
+['#f1f3e3','#d5e3ce','lime',1],['#f6efb1','#d9d497','lemon',1],['#e6edab','#b5c77b','lime',0],
+['#e47b4a','#a92e24','orange',1],['#faf7d9','#dce0c5','olive',0],['#ffefbd','#e2c77c','lemon',2],
+['#eac88b','#c19e60','lime',1],['#f47e9c','#bd406a','lime',0],['#ffd054','#f09925','orange',1],
+['#efa5ad','#ce596b','grapefruit',1],['#9a6443','#4b2b20','coffee',0],['#f7e1bb','#8b5335','',1],
+['#e07749','#ad3f28','celery',1],['#cf8d44','#925121','orange',1],['#f8dc94','#dca451','lemon',1],
+['#c38146','#864723','cherry',0],['#dcb16c','#a4723d','mint',1],['#efd08e','#cc9852','lemon',1],
+['#ffab43','#e76528','orange',1],['#f4d18d','#ca8e44','lemon',0],['#eff5d8','#b2c590','mint',1],
+['#f795aa','#c34f66','cherry',1],['#eb889c','#aa3b5d','lemon',1],['#e7edc2','#a9c58a','cucumber',1],
+['#f5e4b8','#d8bb79','lime',1],['#fff3cc','#e7d6a2','pineapple',0],['#f4f0c7','#c7c890','cucumber',1]
+];
+const drinkThumbnails=new Map();
+function drinkArt(r){
+ if(drinkThumbnails.has(r.id))return drinkThumbnails.get(r.id);
+ const el=document.createElement('canvas');el.width=el.height=300;const c=el.getContext('2d');c.scale(2.5,2.5);
+ const [hi,lo,garnish,ice]=drinkPalette[r.id];
+ let seed=35+r.id*991;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ function ellipse(x,y,rx,ry,color,rotation=0){c.beginPath();c.ellipse(x,y,rx,ry,rotation,0,Math.PI*2);c.fillStyle=color;c.fill()}
+ function line(x,y,x2,y2,color,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';c.stroke()}
+ function path(points){c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.closePath()}
+ function stem(x,y,bottom){line(x,y,x,bottom,'#9caa9e',3.7);line(x-1,y,x-1,bottom,'#f7fbf2',1.6);ellipse(x,bottom,18,3.6,'#bdc7ba');ellipse(x,bottom-1.2,17,2.3,'#f1f3e9')}
+ const g=r.glass;let top=24,bottom=103,half=24,base=20,stemmed=false,shape='straight';
+ if(g==='Rocks'){top=47;bottom=102;half=32;base=27}
+ else if(g==='Coupe'){top=27;bottom=62;half=38;base=5;stemmed=true;shape='coupe'}
+ else if(g==='Martini'){top=28;bottom=69;half=38;base=3;stemmed=true;shape='cone'}
+ else if(g==='Flute'){top=16;bottom=76;half=15;base=5;stemmed=true;shape='wine'}
+ else if(g==='Wine glass'){top=24;bottom=78;half=26;base=5;stemmed=true;shape='wine'}
+ else if(g==='Hurricane'){top=18;bottom=94;half=25;base=13;shape='hurricane'}
+ else if(g==='Mug'){half=27;base=25;top=40;bottom=102}
+ c.save();c.shadowColor='#50412b45';c.shadowBlur=8;c.shadowOffsetY=2;ellipse(60,108,31,4,'#d1cfc2');c.restore();
+ if(stemmed)stem(60,bottom,105);else if(shape==='hurricane')stem(60,bottom,104);
+ if(g==='Mug'){c.strokeStyle='#ae7548';c.lineWidth=7;c.beginPath();c.roundRect(80,50,24,35,10);c.stroke();c.strokeStyle='#e9c295';c.lineWidth=2;c.stroke()}
+ function bowl(){
+  c.beginPath();c.moveTo(60-half,top);c.lineTo(60+half,top);
+  if(shape==='coupe'){c.bezierCurveTo(60+half-3,top+22,78,bottom,60,bottom);c.bezierCurveTo(42,bottom,60-half+3,top+22,60-half,top)}
+  else if(shape==='cone'){c.lineTo(60+base,bottom);c.lineTo(60-base,bottom);c.lineTo(60-half,top)}
+  else if(shape==='wine'){c.bezierCurveTo(60+half+7,top+30,70,bottom,60,bottom);c.bezierCurveTo(50,bottom,60-half-7,top+30,60-half,top)}
+  else if(shape==='hurricane'){c.bezierCurveTo(60+half-13,top+22,60+half+10,bottom-20,60+base,bottom);c.quadraticCurveTo(60,bottom+3,60-base,bottom);c.bezierCurveTo(60-half-10,bottom-20,60-half+13,top+22,60-half,top)}
+  else {c.lineTo(60+base,bottom-3);c.quadraticCurveTo(60+base,bottom+1,60+base-5,bottom+1);c.lineTo(60-base+5,bottom+1);c.quadraticCurveTo(60-base,bottom+1,60-base,bottom-3);c.lineTo(60-half,top)}
+  c.closePath()
+ }
+ const glass=c.createLinearGradient(60-half,0,60+half,0);glass.addColorStop(0,'#a8bcb78c');glass.addColorStop(.13,'#eaf0eabb');glass.addColorStop(.5,'#f5f7ec66');glass.addColorStop(.86,'#eff6ecaa');glass.addColorStop(1,'#9aada58c');
+ bowl();c.fillStyle=glass;c.fill();c.save();bowl();c.clip();
+ const level=top+(stemmed?5:7),liquid=c.createLinearGradient(0,level,0,bottom);
+ liquid.addColorStop(0,hi);if(r.id===2)liquid.addColorStop(.45,'#ffcd4b');if(r.id===20)liquid.addColorStop(.4,'#e8bc90');liquid.addColorStop(1,lo);
+ c.fillStyle=liquid;c.fillRect(14,level,92,bottom-level+3);
+ ellipse(60,level,half-1,3.4,hi);
+ if(ice===1){for(let j=0;j<8;j++){const x=60-half+8+rng()*(half*2-16),y=level+5+rng()*Math.max(5,bottom-level-15);let sz=8+rng()*7;c.save();c.translate(x,y);c.rotate(rng()*.9-.45);c.beginPath();c.roundRect(-sz/2,-sz/2,sz,sz,2.8);c.fillStyle='#fffdf09c';c.fill();c.strokeStyle='#fffefaaf';c.lineWidth=.8;c.stroke();line(-sz/2+2,-sz/2+2,sz/2-2,-sz/2+2,'#fffefbde',1);c.restore()}}
+ if(ice===2||['Refreshing','Spicy'].includes(r.flavor)){for(let j=0;j<28;j++){const x=60-half+3+rng()*(half*2-6),y=level+5+rng()*(bottom-level-8);ellipse(x,y,.4+rng()*1,.6,'#ffffef9d')}}
+ if(garnish==='mint'||garnish==='cucumber')for(let j=0;j<6;j++){let x=50+rng()*22,y=level+10+rng()*(bottom-level-17);ellipse(x,y,3.8,1.8,'#5c873d88',rng()*3)}
+ if(r.id===19){ellipse(60,level,half-1,4.8,'#cf9d66');ellipse(60,level-1,half*.9,2.4,'#e7be8b')}
+ const gloss=c.createLinearGradient(60-half,0,60+half,0);gloss.addColorStop(0,'#5a7a6f30');gloss.addColorStop(.12,'#ffffff70');gloss.addColorStop(.2,'#ffffff12');gloss.addColorStop(.74,'#ffffff00');gloss.addColorStop(.9,'#ffffee40');gloss.addColorStop(1,'#485d5745');c.fillStyle=gloss;c.fillRect(10,top,100,bottom-top+5);
+ c.restore();bowl();c.strokeStyle='#93a69c';c.lineWidth=1.1;c.stroke();
+ line(60-half+3,top+7,60-(shape==='cone'?9:base)+3,bottom-6,'#fffff5b0',1.4);
+ c.beginPath();c.ellipse(60,top,half,4,0,0,Math.PI*2);c.strokeStyle='#9caea5';c.lineWidth=1.15;c.stroke();c.beginPath();c.ellipse(60,top-1,half-1,3,0,0,Math.PI*2);c.strokeStyle='#fffff5';c.lineWidth=1.2;c.stroke();
+ if(r.id===0){for(let k=0;k<25;k++)ellipse(60-half+2+k*(half*2-4)/24,top+Math.sin(k*.5)*1.5,.85,.85,'#fffef5')}
+ function citrus(x,y,type){const colors=type==='lime'?['#719643','#c9df88']:type==='lemon'?['#dcbb43','#fae5a0']:type==='grapefruit'?['#e59b6b','#f6b2a1']:['#e9922e','#ffce77'];c.save();c.translate(x,y);c.rotate(-.4);ellipse(0,0,12,12,colors[0]);ellipse(0,0,10.5,10.5,'#fff3d7');ellipse(0,0,9.4,9.4,colors[1]);for(let i=0;i<8;i++){const a=i*Math.PI/4;line(0,0,9*Math.cos(a),9*Math.sin(a),'#fff8dc',.75)}ellipse(0,0,1.3,1.3,'#fff2c9');c.restore()}
+ const gx=60+half-6,gy=top-1;
+ if(['lime','lemon','orange','grapefruit'].includes(garnish))citrus(gx,gy,garnish);
+ if(garnish==='mint'||garnish==='cucumber'){if(garnish==='cucumber'){ellipse(gx-3,gy,9,9,'#6a9a54');ellipse(gx-3,gy,7.3,7.3,'#cfdfa4');for(let i=0;i<6;i++)ellipse(gx-3+4*Math.cos(i),gy+4*Math.sin(i),.8,1.4,'#f5f6d5',i)}line(gx-3,gy+6,gx+3,gy-15,'#72904a',1.6);for(let i=0;i<5;i++){let a=-1.4+i*.7;ellipse(gx+Math.cos(a)*6,gy-6+Math.sin(a)*7,6,3,i%2?'#5d974b':'#81ad55',a)}}
+ if(garnish==='cherry'){line(gx-2,gy,gx+2,gy-14,'#738051',1.5);ellipse(gx-3,gy,5.8,5.7,'#a82d37');ellipse(gx-5,gy-2,1.7,1.5,'#dd7774')}
+ if(garnish==='olive'){line(46,top-7,78,top+9,'#a78250',1.7);ellipse(64,top+1,7,4.5,'#82974d',.4);ellipse(68,top+2,2,1.8,'#aa4738')}
+ if(garnish==='coffee'){for(let i=0;i<3;i++){let x=54+i*6,y=level+1+(i%2)*2;ellipse(x,y,3.2,2,'#653e29',i*.7);line(x-2,y,x+2,y,'#b58c60',.6)}}
+ if(garnish==='pineapple'){path([[gx-7,gy+4],[gx+8,gy+1],[gx+4,gy-16]]);c.fillStyle='#edbf50';c.fill();c.strokeStyle='#b18a3b';c.stroke();for(let i=0;i<3;i++){line(gx,gy-13,gx+i*4-3,gy-22,'#69974e',2)}}
+ if(garnish==='celery'){line(gx-7,gy+33,gx+4,gy-23,'#708c4b',5);line(gx-6,gy+30,gx+4,gy-23,'#bbd38b',1.1);for(let i=0;i<3;i++)ellipse(gx+4+i*3,gy-21+i*3,5,3,'#7d9d58',i)}
+ const url=el.toDataURL('image/webp',.88);drinkThumbnails.set(r.id,url);return url;
+}
+
 function renderCatalog(){let list=recipes.filter(r=>view!=='favorites'||favorites.has(r.id));const ready=list.filter(r=>missing(r).length===0).length,almost=list.filter(r=>[1,2].includes(missing(r).length)).length;
 $('allCount').textContent=list.length;$('readyCount').textContent=ready;$('almostCount').textContent=almost;$('heading').textContent=view==='favorites'?'Your favourites':'Find your next cocktail';$('lead').textContent=view==='favorites'?'Keep your favourite recipes close.':'Select the ingredients in your home bar to see what you can make.';
 document.querySelectorAll('[data-match]').forEach(b=>{b.classList.toggle('active',b.dataset.match===match);b.setAttribute('aria-pressed',String(b.dataset.match===match))});
 $('filters').innerHTML=['All',...new Set(recipes.map(r=>r.base))].map(x=>'<button class="pill '+(x===base?'active':'')+'" data-base="'+escapeHTML(x)+'" aria-pressed="'+(x===base)+'">'+escapeHTML(x)+'</button>').join('');
 list=list.filter(r=>(base==='All'||r.base===base)&&(match==='all'||(match==='ready'?missing(r).length===0:[1,2].includes(missing(r).length)))&&[r.name,r.base,r.flavor,r.method,...r.ingredients.map(i=>i.name)].join(' ').toLowerCase().includes(query));
 const sort=$('sort').value;list.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='fewest'?a.ingredients.length-b.ingredients.length||a.name.localeCompare(b.name):missing(a).length-missing(b).length||missing(a).length/a.ingredients.length-missing(b).length/b.ingredients.length||a.name.localeCompare(b.name));
-$('found').textContent=list.length+' '+(list.length===1?'recipe':'recipes');$('cards').innerHTML=list.map(r=>{const m=missing(r),pct=100*(1-m.length/r.ingredients.length);return '<article class="card"><div class="cardmain"><div class="row cardtop"><span class="category">'+escapeHTML(r.base)+' · '+escapeHTML(r.flavor)+'</span><button class="star '+(favorites.has(r.id)?'saved':'')+'" data-fav="'+r.id+'" aria-label="'+(favorites.has(r.id)?'Remove from favourites':'Add to favourites')+'" aria-pressed="'+favorites.has(r.id)+'">'+(favorites.has(r.id)?'★':'☆')+'</button></div><h3>'+escapeHTML(r.name)+'</h3><p class="ingredients">'+r.ingredients.map(i=>escapeHTML(i.name)).join(' · ')+'</p><div class="meter"><i style="width:'+pct+'%"></i></div><p class="match '+(!m.length?'ready':m.length<=2?'close':'')+'">'+(!m.length?'Ready to make':m.length+' missing: '+m.map(i=>escapeHTML(i.name)).join(', '))+'</p></div><div class="cardfoot"><button data-recipe="'+r.id+'" class="secondary">View recipe</button><button data-add="'+r.id+'" class="primary">'+(plan[r.id]?'Add serving ('+plan[r.id]+')':'Add to list')+'</button></div></article>'}).join('')||'<div class="empty">No recipes match. Try a different filter or add more ingredients to My bar.</div>'}
+$('found').textContent=list.length+' '+(list.length===1?'recipe':'recipes');$('cards').innerHTML=list.map(r=>{const m=missing(r),pct=100*(1-m.length/r.ingredients.length);return '<article class="card '+(plan[r.id]?'picked':'')+'"><div class="cardmain"><img class="drink-art" src="'+drinkArt(r)+'" width="104" height="104" alt="" loading="lazy" decoding="async"><div class="drink-text"><div class="row cardtop"><span class="category">'+escapeHTML(r.base)+' · '+escapeHTML(r.flavor)+'</span><button class="star '+(favorites.has(r.id)?'saved':'')+'" data-fav="'+r.id+'" aria-label="'+(favorites.has(r.id)?'Remove from favourites':'Add to favourites')+'" aria-pressed="'+favorites.has(r.id)+'">'+(favorites.has(r.id)?'★':'☆')+'</button></div><h3><button class="drink-title" data-recipe="'+r.id+'">'+escapeHTML(r.name)+'</button></h3><p class="ingredients">'+r.ingredients.map(i=>escapeHTML(i.name)).join(' · ')+'</p><div class="meter"><i style="width:'+pct+'%"></i></div><p class="match '+(!m.length?'ready':m.length<=2?'close':'')+'">'+(!m.length?'Ready to make':m.length+' missing: '+m.map(i=>escapeHTML(i.name)).join(', '))+'</p></div></div><div class="cardfoot"><button data-recipe="'+r.id+'" class="secondary">View recipe</button><button data-add="'+r.id+'" class="primary">'+(plan[r.id]?'Add serving ('+plan[r.id]+')':'Add to list')+'</button></div></article>'}).join('')||'<div class="empty">No recipes match. Try a different filter or add more ingredients to My bar.</div>'}
 function getShopping(){const totals=new Map();for(const [id,n] of Object.entries(plan))for(const i of missing(byId(Number(id)))){const key=i.name+'|'+i.unit;if(!totals.has(key))totals.set(key,{...i,amount:0});totals.get(key).amount+=i.amount*n}return [...totals.values()].sort((a,b)=>a.name.localeCompare(b.name))}
 function renderShopping(){$('plans').innerHTML=Object.entries(plan).map(([id,n])=>'<div class="row planitem"><div><h3>'+escapeHTML(byId(Number(id)).name)+'</h3><p>'+n+' '+(n===1?'serving':'servings')+'</p></div><div class="step"><button aria-label="Remove serving" data-dec="'+id+'">−</button><span>'+n+'</span><button aria-label="Add serving" data-add="'+id+'">+</button></div></div>').join('')||'<div class="empty">Your list is empty. Add recipes from the cocktail collection.</div>';const items=getShopping();$('shoppingGroups').innerHTML=Object.entries(groups).map(([g,names])=>{const rows=items.filter(i=>names.includes(i.name));return rows.length?'<div class="shopgroup"><h3>'+escapeHTML(g)+'</h3>'+rows.map(i=>'<div class="grocery '+(checked.has(i.name+'|'+i.unit)?'purchased':'')+'"><input type="checkbox" id="buy-'+allIngredients.indexOf(i.name)+'-'+i.unit+'" data-buy="'+escapeHTML(i.name+'|'+i.unit)+'" '+(checked.has(i.name+'|'+i.unit)?'checked':'')+'><label for="buy-'+allIngredients.indexOf(i.name)+'-'+i.unit+'">'+escapeHTML(i.name)+'</label><strong>'+amount(i)+'</strong></div>').join('')+'</div>':''}).join('')||'<div class="empty">'+(Object.keys(plan).length?'You have all required ingredients.':'No ingredients to buy yet.')+'</div>';$('copy').disabled=!items.length;$('clearPlan').disabled=!Object.keys(plan).length}
 function render(){document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-pressed',String(b.dataset.view===view))});$('catalog').hidden=view==='shopping';$('shopping').hidden=view!=='shopping';$('planBadge').textContent=Object.values(plan).reduce((s,n)=>s+n,0);renderInventory();if(view==='shopping')renderShopping();else renderCatalog();save()}
-function recipeDialog(id,reset=true){activeId=id;if(reset)servings=1;const r=byId(id);$('dialogBody').innerHTML='<div class="row"><h2 id="dialogTitle">'+escapeHTML(r.name)+'</h2><button id="closeDialog" class="close" aria-label="Close recipe">×</button></div><p class="recipe-info">'+escapeHTML(r.method)+' · '+escapeHTML(r.glass)+' · '+escapeHTML(r.flavor)+'</p><div class="row"><strong>Servings</strong><div class="step"><button id="less" aria-label="Decrease servings" '+(servings===1?'disabled':'')+'>−</button><span>'+servings+'</span><button id="more" aria-label="Increase servings" '+(servings===99?'disabled':'')+'>+</button></div></div><div class="recipe-list">'+r.ingredients.map(i=>'<div class="row"><span class="'+(!bar.has(i.name)?'missing':'')+'">'+escapeHTML(i.name)+(!bar.has(i.name)?' · missing':'')+'</span><span>'+amount(i,servings)+'</span></div>').join('')+'</div><h3>How to make it</h3><p>'+escapeHTML(r.steps)+'</p>'+(r.tip?'<div class="tip">'+escapeHTML(r.tip)+'</div>':'')+'<p class="note">Make one drink at a time if shaking or blending. Use alcohol-free mixers for mocktails.</p><button id="addDialog" class="primary wide">Add '+servings+' to shopping list</button>';if(!$('dialog').open)$('dialog').showModal()}
+function recipeDialog(id,reset=true){activeId=id;if(reset)servings=1;const r=byId(id);$('dialogBody').innerHTML='<div class="row recipe-heading"><img class="drink-art" src="'+drinkArt(r)+'" width="104" height="104" alt=""><div class="recipe-heading-text"><h2 id="dialogTitle">'+escapeHTML(r.name)+'</h2></div><button id="closeDialog" class="close" aria-label="Close recipe">×</button></div><p class="recipe-info">'+escapeHTML(r.method)+' · '+escapeHTML(r.glass)+' · '+escapeHTML(r.flavor)+'</p><div class="row"><strong>Servings</strong><div class="step"><button id="less" aria-label="Decrease servings" '+(servings===1?'disabled':'')+'>−</button><span>'+servings+'</span><button id="more" aria-label="Increase servings" '+(servings===99?'disabled':'')+'>+</button></div></div><div class="recipe-list">'+r.ingredients.map(i=>'<div class="row"><span class="'+(!bar.has(i.name)?'missing':'')+'">'+escapeHTML(i.name)+(!bar.has(i.name)?' · missing':'')+'</span><span>'+amount(i,servings)+'</span></div>').join('')+'</div><h3>How to make it</h3><p>'+escapeHTML(r.steps)+'</p>'+(r.tip?'<div class="tip">'+escapeHTML(r.tip)+'</div>':'')+'<p class="note">Make one drink at a time if shaking or blending. Use alcohol-free mixers for mocktails.</p><button id="addDialog" class="primary wide">Add '+servings+' to shopping list</button>';if(!$('dialog').open)$('dialog').showModal()}
 function add(id,n=1){plan[id]=Math.min(99,(plan[id]||0)+n);checked.clear();render();toast(byId(id).name+' added to list')}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.view)changeView(d.view);else if(d.match)changeMatch(d.match);else if(d.base){base=d.base;renderCatalog()}else if(d.fav!==undefined){const id=Number(d.fav);favorites.has(id)?favorites.delete(id):favorites.add(id);render()}else if(d.recipe!==undefined)recipeDialog(Number(d.recipe));else if(d.add!==undefined)add(Number(d.add));else if(d.dec!==undefined){const id=Number(d.dec);if(--plan[id]<=0)delete plan[id];checked.clear();render()}else if(b.id==='jumpBar'){$('bar').scrollIntoView({behavior:'smooth',block:'start'});$('ingredientSearch').focus({preventScroll:true})}else if(b.id==='showReady'){view='recipes';changeMatch('ready');$('catalog').scrollIntoView({behavior:'smooth'})}else if(b.id==='resetBar'){bar.clear();checked.clear();render()}else if(b.id==='clearPlan'){plan={};checked.clear();render()}else if(b.id==='closeDialog')$('dialog').close();else if(b.id==='less'){servings=Math.max(1,servings-1);recipeDialog(activeId,false)}else if(b.id==='more'){servings=Math.min(99,servings+1);recipeDialog(activeId,false)}else if(b.id==='addDialog'){add(activeId,servings);$('dialog').close()}else if(b.id==='copy'){const text=getShopping().map(i=>i.name+': '+amount(i)+(checked.has(i.name+'|'+i.unit)?' (purchased)':'')).join('\n');navigator.clipboard.writeText(text).then(()=>toast('Shopping list copied')).catch(()=>toast('Clipboard unavailable. Select and copy the list manually.'))}});
 document.addEventListener('change',e=>{const x=e.target;if(x.dataset.ingredient){x.checked?bar.add(x.dataset.ingredient):bar.delete(x.dataset.ingredient);checked.clear();render()}else if(x.dataset.buy){x.checked?checked.add(x.dataset.buy):checked.delete(x.dataset.buy);save();x.closest('.grocery').classList.toggle('purchased',x.checked)}else if(x.id==='sort')renderCatalog()});
