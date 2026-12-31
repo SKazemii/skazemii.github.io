@@ -39,9 +39,17 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);f
 @media(max-width:640px){.bar{display:block;padding:17px 0 14px}.logo{font-size:29px}nav{margin-top:14px;gap:6px}nav a{padding:7px 12px;font-size:13px}.site-links{padding-left:0;border-left:0}main{padding:26px 0 35px}h1{margin-bottom:25px}h2{font-size:26px}.shelf{grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:9px}.cover{padding:4px;border-radius:11px}section+section{margin-top:28px;padding-top:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/css/site-header.css">
 </head>
 <body>
-<header><div class="wrap bar"><a class="logo" href="/library/">Ganjineh</a><nav aria-label="Media categories"><a href="#books">Books</a><a href="#movies">Movies</a><a href="#series">TV Series</a><span class="site-links"><a href="/meals/">Sofreh</a><a href="/cafe/">Teaberry Cafe</a></span></nav></div></header>
+<header class="shared-header">
+  <div class="site-top"><nav class="wrap site-switcher" aria-label="Main navigation">
+    <a href="/meals/">Sofreh</a>
+    <a href="/cafe/">Teaberry Cafe</a>
+    <a href="/library/" aria-current="page">Ganjineh</a>
+  </nav></div>
+  <div class="page-toolbar"><div class="wrap toolbar-inner"><nav class="toolbar-group" aria-label="Media categories"><a class="toolbar-link" href="#books">Books</a><a class="toolbar-link" href="#movies">Movies</a><a class="toolbar-link" href="#series">TV Series</a></nav></div></div>
+</header>
 <main class="wrap">
   <section id="books" aria-labelledby="books-title"><h2 id="books-title">Books</h2>
     <div class="status-group" id="books-done"><h3>Done</h3>
