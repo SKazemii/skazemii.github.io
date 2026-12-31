@@ -148,7 +148,7 @@ html[dir=rtl] .measurement-table .numeric:last-child{text-align:left}
  .item.has-icon{padding-inline-start:89px}.drink-icon{width:66px;height:66px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-  </style>
+  .header-shortcuts{display:flex;align-items:center;gap:16px}.library-nav-link{color:var(--green);font-size:14px;font-weight:600;white-space:nowrap;padding:7px 12px;border:1px solid var(--line);border-radius:22px;background:var(--card)}.library-nav-link:hover{background:var(--light)}@media(max-width:640px){.header-shortcuts{grid-column:1/-1;grid-row:3;justify-content:center;gap:16px}.language-switch{grid-column:1/-1;justify-content:center}.library-nav-link{font-size:13px;padding:6px 10px}} </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -169,7 +169,7 @@ html[dir=rtl] .measurement-table .numeric:last-child{text-align:left}
         <button type="button" data-language="fa" lang="fa" aria-pressed="false">فارسی</button>
       </div>
       <div class="header-links">
-        <a class="guide-nav-link" href="#measurements">Brew guide</a>
+        <span class="header-shortcuts"><a class="guide-nav-link" href="#measurements">Brew guide</a><a class="library-nav-link" href="/library/">Ganjineh</a></span>
         <a class="share-button" href="#share">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>
           <span id="share-label">Share menu</span>
