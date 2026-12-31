@@ -18,7 +18,7 @@ header{background:#fffef9;border-bottom:1px solid var(--line)}
 nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 nav a{font-size:14px;font-weight:600;text-decoration:none;color:var(--green);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 15px}
 nav a:hover{background:var(--light);border-color:#a9beb1}
-a:focus-visible{outline:3px solid #c68d4b;outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #c68d4b;outline-offset:3px}
 main{padding:38px 0 52px}
 h1,h2,h3{font:500 1em/1.12 var(--serif);letter-spacing:-.04em;margin:0}
 h1{font-size:clamp(36px,3.55vw,54px);margin-bottom:35px}
@@ -30,18 +30,22 @@ section+section{margin-top:38px;padding-top:26px;border-top:1px solid var(--line
 figure{margin:0;min-width:0}
 .cover{border:1px solid var(--line);border-radius:14px;padding:6px;background:var(--card);aspect-ratio:2/3;overflow:hidden;box-shadow:0 2px 8px #182a1909}
 .cover img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px;color:var(--muted);font-size:12px}
+[hidden]{display:none!important}
+.show-rest{display:block;margin:14px auto 0;padding:10px 20px;background:var(--card);border:1px solid var(--line);border-radius:22px;color:var(--green);font:600 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer}
+.show-rest:hover{background:var(--light);border-color:#a9beb1}
+.site-links{padding-left:12px;border-left:1px solid var(--line);display:flex;gap:8px}
 .empty{color:var(--muted);margin:0}
 footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:14px}
-@media(max-width:640px){.bar{display:block;padding:17px 0 14px}.logo{font-size:29px}nav{margin-top:14px;gap:6px}nav a{padding:7px 12px;font-size:13px}main{padding:26px 0 35px}h1{margin-bottom:25px}h2{font-size:26px}.shelf{grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:9px}.cover{padding:4px;border-radius:11px}section+section{margin-top:28px;padding-top:22px}}
+@media(max-width:640px){.bar{display:block;padding:17px 0 14px}.logo{font-size:29px}nav{margin-top:14px;gap:6px}nav a{padding:7px 12px;font-size:13px}.site-links{padding-left:0;border-left:0}main{padding:26px 0 35px}h1{margin-bottom:25px}h2{font-size:26px}.shelf{grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:9px}.cover{padding:4px;border-radius:11px}section+section{margin-top:28px;padding-top:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="wrap bar"><a class="logo" href="/library/">Media Shelf</a><nav aria-label="Media categories"><a href="#books">Books</a><a href="#movies">Movies</a><a href="#series">TV Series</a></nav></div></header>
+<header><div class="wrap bar"><a class="logo" href="/library/">Media Shelf</a><nav aria-label="Media categories"><a href="#books">Books</a><a href="#movies">Movies</a><a href="#series">TV Series</a><span class="site-links"><a href="/meals/">Meals</a><a href="/menu.html">Menu</a></span></nav></div></header>
 <main class="wrap"><h1>My library</h1>
   <section id="books" aria-labelledby="books-title"><h2 id="books-title">Books</h2>
     <div class="status-group" id="books-done"><h3>Done</h3>
-    <div class="shelf books">
+    <div class="shelf books" id="books-done-shelf">
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1373434209i/17672201.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1680542672i/148849.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1722153506i/1775860.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
@@ -77,19 +81,21 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);f
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1753701508i/276123.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1306825678i/11502462.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
     </div>
+    <button class="show-rest" type="button" aria-expanded="false" aria-controls="books-done-shelf" hidden>Show rest</button>
     </div>
     <div class="status-group" id="books-pending"><h3>Not done</h3>
-    <div class="shelf books">
+    <div class="shelf books" id="books-pending-shelf">
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1506536288i/5291294.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1752920292i/6790861.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1783252228i/326272.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1524524037i/3286437.jpg" alt="Book cover" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
     </div>
+    <button class="show-rest" type="button" aria-expanded="false" aria-controls="books-pending-shelf" hidden>Show rest</button>
     </div>
   </section>
   <section id="movies" aria-labelledby="movies-title"><h2 id="movies-title">Movies</h2>
     <div class="status-group" id="movies-done"><h3>Done</h3>
-    <div class="shelf movies">
+    <div class="shelf movies" id="movies-done-shelf">
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNTcyNmJlZmQtNDUwYy00NDBjLTg1NGQtYTY2Y2UxMWM3NmI1XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BN2JjOGQ1OGMtZmUwYS00YmQ2LTllNzQtZjU2YjY1NzM2NzJjXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MzI@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
@@ -113,9 +119,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);f
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZmE0OWRiNzktY2MwMy00YzQ5LWFkMzctNjI1ZWQ1NTRiZGM3XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BM2ZlYTQ2YmUtZTNlNy00OGI0LWFmNjctN2MyNjYzNjAzNjliXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
     </div>
+    <button class="show-rest" type="button" aria-expanded="false" aria-controls="movies-done-shelf" hidden>Show rest</button>
     </div>
     <div class="status-group" id="movies-pending"><h3>Not done</h3>
-    <div class="shelf movies">
+    <div class="shelf movies" id="movies-pending-shelf">
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMDkwNGRiNjYtZTQ4MC00MWFhLWI3MjYtNzk1MDY2ZTNiY2Q4XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNWQxYTMyZTktZDg5Yi00Y2YwLWI4YzQtMjkyYmYxNmFjYThmXkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMTg2NDg3ODg4NF5BMl5BanBnXkFtZTcwNzk3NTc3Nw@@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
@@ -144,11 +151,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);f
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMzFjYmM0NTQtM2ZkNS00ODUwLWI2Y2UtNTJkYThjM2RmODQ2XkEyXkFqcGc@._V1_.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://www.sonyclassics.com/assets/img/films/whiplash/poster/whiplash.jpg" alt="Movie poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
     </div>
+    <button class="show-rest" type="button" aria-expanded="false" aria-controls="movies-pending-shelf" hidden>Show rest</button>
     </div>
   </section>
   <section id="series" aria-labelledby="series-title"><h2 id="series-title">TV Series</h2>
     <div class="status-group" id="series-done"><h3>Done</h3>
-    <div class="shelf series">
+    <div class="shelf series" id="series-done-shelf">
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BYjIxZTMwZmUtOTUzYS00YmU2LWJhNDAtNzA2NDg0NDA0MjVkXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BNGYxOGJkMjItZjVkZC00OGEzLWExNjktOTZmNGZhZmRlMTk2XkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
@@ -161,15 +169,55 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);f
       <figure class="cover"><img src="https://image.tmdb.org/t/p/w342/AgaD7s1vgIf4Soi3flAKN6Bte6u.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BOGQ0NWU2OTUtODcyZS00ZGIwLWJkMzAtODFjY2JmYjMyOGQwXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
     </div>
+    <button class="show-rest" type="button" aria-expanded="false" aria-controls="series-done-shelf" hidden>Show rest</button>
     </div>
     <div class="status-group" id="series-pending"><h3>Not done</h3>
-    <div class="shelf series">
+    <div class="shelf series" id="series-pending-shelf">
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BMmM2NDhmYjktNTIzZC00YjIwLWE1ZmUtNzM1MTNiMTU2NjdjXkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
       <figure class="cover"><img src="https://m.media-amazon.com/images/M/MV5BZTdkNzM2MzgtYTMyNi00OWNhLWFlZDgtMTcyYmQ0MDNjZjk4XkEyXkFqcGc@._V1_.jpg" alt="TV series poster" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
     </div>
+    <button class="show-rest" type="button" aria-expanded="false" aria-controls="series-pending-shelf" hidden>Show rest</button>
     </div>
   </section>
 </main>
 <footer class="wrap">Media Shelf</footer>
+<script>
+(() => {
+  const shelves = [...document.querySelectorAll(".status-group")].map(group => {
+    const grid = group.querySelector(".shelf");
+    const button = group.querySelector(".show-rest");
+    if (!grid || !button) return null;
+    const cards = [...grid.querySelectorAll(".cover")];
+    let expanded = false;
+    function refresh() {
+      // The computed grid tracks reflect the available width, including phones.
+      const columns = getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length;
+      const limit = Math.max(1, columns) * 2;
+      const hasRest = cards.length > limit;
+      button.hidden = !hasRest;
+      cards.forEach((card, index) => { card.hidden = !expanded && index >= limit; });
+      button.textContent = expanded ? "Show less" : "Show rest";
+      button.setAttribute("aria-expanded", String(expanded));
+    }
+    button.addEventListener("click", () => {
+      expanded = !expanded;
+      refresh();
+      if (!expanded && button.getBoundingClientRect().top < 0) {
+        button.scrollIntoView({block: "nearest"});
+      }
+    });
+    return {grid, refresh};
+  }).filter(Boolean);
+  shelves.forEach(shelf => shelf.refresh());
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(entries => {
+      entries.forEach(entry => shelves.find(shelf => shelf.grid === entry.target)?.refresh());
+    });
+    shelves.forEach(shelf => observer.observe(shelf.grid));
+  } else {
+    window.addEventListener("resize", () => shelves.forEach(shelf => shelf.refresh()));
+  }
+})();
+</script>
 </body>
 </html>
